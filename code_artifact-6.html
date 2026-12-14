@@ -1,0 +1,2156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0A2558">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>منصات وزارة التربية في الكويت | ثانوية ليلى الغفارية</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    screens: {
+                        'xs': '375px',
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        moe: {
+                            navy: '#0A2558',
+                            royal: '#143F90',
+                            blue: '#1E56B8',
+                            gold: '#D4AF37',
+                            goldLight: '#F3E5AB',
+                            goldDark: '#AA861D',
+                        }
+                    },
+                    boxShadow: {
+                        'royal': '0 8px 24px -5px rgba(10, 37, 88, 0.1), 0 4px 10px -2px rgba(10, 37, 88, 0.05)',
+                        'gold': '0 4px 18px -2px rgba(212, 175, 55, 0.35)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            background-color: #F4F7FB;
+            color: #0F172A;
+            overflow-x: hidden;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #E2E8F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #143F90;
+            border-radius: 8px;
+        }
+
+        .royal-gradient {
+            background: radial-gradient(circle at 85% 15%, rgba(212, 175, 55, 0.16) 0%, transparent 45%),
+                        linear-gradient(135deg, #07193D 0%, #0A2558 55%, #143F90 100%);
+        }
+
+        .subtle-dots {
+            background-image: radial-gradient(rgba(212, 175, 55, 0.14) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .video-canvas {
+            background: linear-gradient(145deg, #091B40 0%, #133270 60%, #081530 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes pulseRing {
+            0% { transform: scale(0.85); opacity: 0.9; }
+            75% { transform: scale(1.45); opacity: 0; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+        .pointer-pulse::after {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            border: 2px solid #D4AF37;
+            border-radius: 50%;
+            animation: pulseRing 1.5s infinite;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .gold-text {
+            background: linear-gradient(to left, #FDE68A, #D4AF37, #F59E0B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @keyframes eqBar {
+            0%, 100% { height: 4px; }
+            50% { height: 14px; }
+        }
+        .eq-bar {
+            width: 3px;
+            background-color: #D4AF37;
+            border-radius: 999px;
+            animation: eqBar 0.8s ease-in-out infinite;
+        }
+        .eq-bar:nth-child(2) { animation-delay: 0.18s; }
+        .eq-bar:nth-child(3) { animation-delay: 0.36s; }
+        .eq-bar:nth-child(4) { animation-delay: 0.12s; }
+
+        /* Prevent iOS Safari zoom on input focus by keeping mobile font >= 16px */
+        @media (max-width: 640px) {
+            input[type="text"], input[type="url"] {
+                font-size: 16px !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-moe-gold selection:text-moe-navy pb-[env(safe-area-inset-bottom)]">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-4 left-4 right-4 sm:right-auto sm:w-auto z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Responsive Official Header Optimized for Phones & Google Sites -->
+    <header class="royal-gradient text-white relative overflow-hidden border-b-4 border-moe-gold">
+        <div class="subtle-dots absolute inset-0 pointer-events-none"></div>
+
+        <!-- Top Bar: School Badge (Right) + School Logo (Top-Left visually) -->
+        <div class="max-w-5xl mx-auto px-3.5 sm:px-6 pt-3.5 sm:pt-5 relative z-20 flex items-center justify-between gap-2">
+            <!-- Right Pill Badge -->
+            <div class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-white/10 border border-moe-gold/45 text-amber-200 text-[11px] xs:text-xs sm:text-sm font-bold shadow-sm">
+                <i class="fa-solid fa-graduation-cap text-moe-gold"></i>
+                <span>ثانوية ليلى الغفارية - بنات</span>
+            </div>
+
+            <!-- Visually Top-Left School Logo Container -->
+            <div class="group relative shrink-0">
+                <div class="w-16 h-16 xs:w-[72px] xs:h-[72px] sm:w-24 sm:h-24 rounded-2xl bg-white p-1 sm:p-1.5 shadow-xl border-2 border-moe-gold/85 flex items-center justify-center overflow-hidden transition-transform duration-300 group-hover:scale-[1.03]" title="ثانوية ليلى الغفارية - بنات">
+                    <!-- Optional Custom Uploaded Logo -->
+                    <img id="custom-school-logo-img" src="" alt="شعار ثانوية ليلى الغفارية - بنات" class="hidden w-full h-full object-contain rounded-xl" />
+
+                    <!-- High-Precision Vector Replica of Laila Al-Ghafariya Sec. School Logo -->
+                    <svg id="default-school-logo-svg" viewBox="0 0 300 300" class="w-full h-full object-contain" xmlns="http://www.w3.org/2000/svg" aria-label="شعار ثانوية ليلى الغفارية - بنات">
+                        <defs>
+                            <linearGradient id="bodyBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#2989D8" />
+                                <stop offset="50%" stop-color="#1E69DE" />
+                                <stop offset="100%" stop-color="#0B48A8" />
+                            </linearGradient>
+                            <radialGradient id="headBlueGrad" cx="38%" cy="35%" r="65%">
+                                <stop offset="0%" stop-color="#4DA3FF" />
+                                <stop offset="60%" stop-color="#1565C0" />
+                                <stop offset="100%" stop-color="#0A3D8F" />
+                            </radialGradient>
+                            <linearGradient id="sunGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FFC837" />
+                                <stop offset="100%" stop-color="#F57C00" />
+                            </linearGradient>
+                            <linearGradient id="bookCoverOrange" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FFB74D" />
+                                <stop offset="100%" stop-color="#F57C00" />
+                            </linearGradient>
+                            <path id="enArcPath" d="M 157,232 C 180,185 186,142 183,82" fill="none" />
+                            <path id="arArcPath" d="M 172,248 C 201,196 207,145 203,64" fill="none" />
+                        </defs>
+
+                        <rect width="300" height="300" rx="28" fill="#FFFFFF" />
+
+                        <path fill="url(#sunGoldGrad)" d="
+                            M 93,144
+                            L 68,147 L 87,134
+                            L 60,131 L 84,123
+                            L 56,114 L 83,113
+                            L 57,96 L 85,103
+                            L 63,78 L 89,94
+                            L 74,62 L 96,86
+                            L 89,49 L 105,81
+                            L 107,41 L 115,78
+                            L 126,39 L 125,78
+                            L 145,43 L 135,81
+                            L 161,53 L 144,86
+                            L 173,67 L 151,93
+                            A 33,33 0 1,0 93,144 Z
+                        " />
+
+                        <circle cx="122" cy="113" r="32" fill="#FFFFFF" />
+                        <circle cx="122" cy="113" r="22.5" fill="url(#headBlueGrad)" />
+
+                        <path d="M 173,43
+                                 C 162,108 134,154 63,146
+                                 C 98,165 119,192 140,262
+                                 C 175,204 184,125 173,43 Z"
+                              fill="url(#bodyBlueGrad)" />
+                        <path d="M 171,56 C 163,114 140,157 86,152 C 115,169 131,195 143,246 C 168,194 176,122 171,56 Z"
+                              fill="#3B96F3" opacity="0.28" />
+
+                        <g transform="translate(145, 16)">
+                            <polygon points="28,2 56,11 28,20 0,11" fill="#1E293B" stroke="#0F172A" stroke-width="1" />
+                            <polygon points="28,3.5 51,11 28,16 5,11" fill="#334155" opacity="0.55" />
+                            <path d="M 14,15 L 14,27 C 21,31 35,31 42,27 L 42,15 Z" fill="#0F172A" />
+                            <line x1="45" y1="14" x2="45" y2="27" stroke="#D97706" stroke-width="1.8" />
+                            <circle cx="45" cy="27" r="2" fill="#F59E0B" />
+                            <path d="M 43.2,28 L 46.8,28 L 47.8,35 L 42.2,35 Z" fill="#F59E0B" />
+                        </g>
+
+                        <g transform="translate(48, 174)">
+                            <polygon points="4,37 36,68 116,44 82,15" fill="url(#bookCoverOrange)" stroke="#E65100" stroke-width="1.5" stroke-linejoin="round" />
+                            <polygon points="10,36 37,62 108,42 80,18" fill="#FFF3E0" />
+                            <polygon points="15,28 38,57 103,38 77,12" fill="#FFF8F6" stroke="#991B1B" stroke-width="2" stroke-linejoin="round" />
+                            <polygon points="38,57 17,18 68,4 98,37" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
+                            <polygon points="38,57 26,11 76,2 101,38" fill="#FFFFFF" stroke="#991B1B" stroke-width="1.4" />
+                            <polygon points="38,57 10,24 38,54" fill="#991B1B" />
+                            <polygon points="38,57 31,14 55,9 68,47" fill="#E2E8F0" opacity="0.45" />
+                        </g>
+
+                        <text font-family="Arial, sans-serif" font-size="11.2" font-weight="700" fill="#1E293B" letter-spacing="0.2">
+                            <textPath href="#enArcPath" startOffset="3%">Laila Al-Ghafariya Sec. School</textPath>
+                        </text>
+
+                        <text font-family="Cairo, sans-serif" font-size="16.5" font-weight="900" fill="#0F172A">
+                            <textPath href="#arArcPath" startOffset="2%">ثانوية ليلى الغفارية - بنات</textPath>
+                        </text>
+                    </svg>
+                </div>
+
+                <!-- Optional Camera Icon on Hover/Tap to Upload Custom Logo File -->
+                <label class="opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-200 absolute -bottom-1.5 -left-1.5 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-moe-navy text-moe-gold border border-moe-gold shadow-md flex items-center justify-center cursor-pointer hover:bg-moe-royal text-[10px] sm:text-xs" title="تثبيت ملف صورة الشعار">
+                    <i class="fa-solid fa-camera"></i>
+                    <input type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(event)">
+                </label>
+                <button id="reset-logo-btn" onclick="resetCustomLogo()" class="hidden opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute -top-1.5 -left-1.5 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-red-600 text-white border border-white shadow flex items-center justify-center cursor-pointer text-[10px]" title="استعادة الشعار الافتراضي">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Center Title & Mobile-Friendly Search -->
+        <div class="max-w-4xl mx-auto px-3.5 sm:px-6 pt-3 pb-6 sm:pb-10 sm:-mt-8 relative z-10 text-center">
+            <h1 class="text-2xl xs:text-3xl sm:text-5xl font-black tracking-tight text-white leading-snug">
+                منصات وزارة التربية <span class="gold-text">في الكويت</span>
+            </h1>
+            <p class="text-slate-200 text-xs xs:text-sm sm:text-base font-semibold mt-1.5 max-w-xl mx-auto leading-relaxed px-2">
+                الدليل المرئي والصوتي التفاعلي لشرح منصات وزارة التربية وطريقة استخدامها خطوة بخطوة
+            </p>
+
+            <!-- Search Bar + Female Voice Badge + Temporary Download Voices Button -->
+            <div class="mt-4 sm:mt-6 max-w-2xl mx-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                <div class="relative flex-1">
+                    <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-moe-royal text-sm"></i>
+                    <input
+                        id="search-input"
+                        type="text"
+                        oninput="handleSearch()"
+                        placeholder="ابحثي عن المنصة (واو، ياء، تاء، فاء، دال، تيمز...)"
+                        class="w-full pr-10 pl-9 py-2.5 sm:py-3 rounded-2xl bg-white text-slate-800 placeholder-slate-400 text-sm font-semibold shadow-lg border-2 border-transparent focus:border-moe-gold focus:outline-none transition"
+                    >
+                    <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-red-500 cursor-pointer p-1">
+                        <i class="fa-solid fa-circle-xmark text-base"></i>
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-center gap-2 shrink-0">
+                    <div class="inline-flex items-center justify-center gap-2 bg-white/10 backdrop-blur-md border border-moe-gold/60 rounded-2xl px-3.5 py-2.5 sm:py-3 shrink-0 shadow-md">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-moe-gold opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-moe-gold"></span>
+                        </span>
+                        <i class="fa-solid fa-microphone-lines text-moe-gold text-xs sm:text-sm"></i>
+                        <span class="text-xs font-extrabold text-amber-100">شرح بصوت نسائي عربي واضح</span>
+                    </div>
+
+                    <!-- Temporary Button: Generate & Download Kore Female WAV for All 11 Platforms -->
+                    <button
+                        id="btn-download-voices"
+                        type="button"
+                        onclick="downloadAllVoices()"
+                        class="inline-flex items-center justify-center gap-1.5 bg-moe-gold hover:bg-amber-400 active:scale-95 text-moe-navy border border-white/40 rounded-2xl px-3.5 py-2.5 sm:py-3 shrink-0 shadow-gold text-xs font-black transition cursor-pointer"
+                        title="توليد وتنزيل ملفات WAV بصوت Kore النسائي لجميع المنصات الـ11"
+                    >
+                        <i id="icon-download-voices" class="fa-solid fa-download"></i>
+                        <span id="label-download-voices">تنزيل الأصوات</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Temporary Voice Download Progress & Detailed Error Panel -->
+            <div id="voices-download-panel" class="hidden mt-3 max-w-2xl mx-auto bg-slate-950/90 backdrop-blur-md border border-moe-gold/60 rounded-2xl p-3.5 text-right shadow-xl">
+                <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-white/10">
+                    <div class="flex items-center gap-2 text-xs font-extrabold text-amber-200">
+                        <i class="fa-solid fa-file-audio text-moe-gold"></i>
+                        <span id="voices-panel-title">حالة تنزيل ملفات الصوت (Kore WAV)</span>
+                    </div>
+                    <button type="button" onclick="closeVoicesPanel()" class="text-slate-400 hover:text-white text-xs px-2 py-0.5 rounded-lg cursor-pointer">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden mb-2.5">
+                    <div id="voices-progress-bar" class="bg-moe-gold h-full w-0 transition-all duration-300"></div>
+                </div>
+                <div id="voices-status-list" class="space-y-1.5 max-h-52 overflow-y-auto text-xs"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sticky Touch-Swipe Navigation Bar (Safe inside Google Sites iframes) -->
+    <nav class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-5xl mx-auto px-2.5 sm:px-6">
+            <div id="quick-nav" class="flex items-center gap-1.5 py-2 overflow-x-auto no-scrollbar">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content: All 11 Platforms Responsive Cards -->
+    <main class="max-w-4xl mx-auto px-3 sm:px-6 py-5 sm:py-10">
+
+        <!-- Empty Search State -->
+        <div id="empty-state" class="hidden bg-white rounded-2xl sm:rounded-3xl p-8 text-center border border-slate-200 shadow-royal my-4">
+            <i class="fa-solid fa-magnifying-glass text-3xl text-moe-royal mb-3"></i>
+            <h3 class="text-base sm:text-lg font-extrabold text-moe-navy mb-1">لا توجد منصة مطابقة للبحث</h3>
+            <button onclick="clearSearch()" class="mt-3 px-5 py-2.5 rounded-xl bg-moe-navy text-white text-xs font-bold hover:bg-moe-royal transition cursor-pointer">
+                عرض جميع المنصات (11)
+            </button>
+        </div>
+
+        <!-- Platforms List -->
+        <div id="platforms-list" class="space-y-6 sm:space-y-8">
+            <!-- Populated dynamically -->
+        </div>
+
+    </main>
+
+    <!-- Official Footer: School Name, Principal & Prepared By at the End of Page -->
+    <footer class="royal-gradient text-white mt-10 sm:mt-14 border-t-4 border-moe-gold relative overflow-hidden">
+        <div class="subtle-dots absolute inset-0 pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto px-3.5 sm:px-6 py-8 sm:py-12 relative z-10 text-center">
+            <div class="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white p-1 shadow-gold border-2 border-moe-gold mb-3 overflow-hidden">
+                <img id="footer-custom-logo-img" src="" alt="شعار ثانوية ليلى الغفارية - بنات" class="hidden w-full h-full object-contain rounded-xl" />
+                <svg id="footer-default-logo-svg" viewBox="0 0 300 300" class="w-full h-full object-contain" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="300" height="300" rx="28" fill="#FFFFFF" />
+                    <path fill="url(#sunGoldGrad)" d="M 93,144 L 68,147 L 87,134 L 60,131 L 84,123 L 56,114 L 83,113 L 57,96 L 85,103 L 63,78 L 89,94 L 74,62 L 96,86 L 89,49 L 105,81 L 107,41 L 115,78 L 126,39 L 125,78 L 145,43 L 135,81 L 161,53 L 144,86 L 173,67 L 151,93 A 33,33 0 1,0 93,144 Z" />
+                    <circle cx="122" cy="113" r="32" fill="#FFFFFF" />
+                    <circle cx="122" cy="113" r="22.5" fill="url(#headBlueGrad)" />
+                    <path d="M 173,43 C 162,108 134,154 63,146 C 98,165 119,192 140,262 C 175,204 184,125 173,43 Z" fill="url(#bodyBlueGrad)" />
+                    <g transform="translate(145, 16)">
+                        <polygon points="28,2 56,11 28,20 0,11" fill="#1E293B" />
+                        <path d="M 14,15 L 14,27 C 21,31 35,31 42,27 L 42,15 Z" fill="#0F172A" />
+                        <line x1="45" y1="14" x2="45" y2="27" stroke="#D97706" stroke-width="2" />
+                        <path d="M 43,27 L 47,27 L 48,35 L 42,35 Z" fill="#F59E0B" />
+                    </g>
+                    <g transform="translate(48, 174)">
+                        <polygon points="4,37 36,68 116,44 82,15" fill="url(#bookCoverOrange)" />
+                        <polygon points="15,28 38,57 103,38 77,12" fill="#FFF8F6" stroke="#991B1B" stroke-width="2" />
+                        <polygon points="38,57 26,11 76,2 101,38" fill="#FFFFFF" stroke="#991B1B" stroke-width="1.4" />
+                    </g>
+                </svg>
+            </div>
+
+            <h2 class="text-xl xs:text-2xl sm:text-3xl font-black text-white">ثانوية ليلى الغفارية - بنات</h2>
+            <p class="text-xs sm:text-sm text-amber-200 font-semibold mt-1">وزارة التربية — دولة الكويت</p>
+
+            <!-- Principal & Author Cards -->
+            <div class="mt-6 sm:mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 max-w-2xl mx-auto">
+                <!-- Principal -->
+                <div class="bg-white/10 backdrop-blur-md border-2 border-moe-gold/60 rounded-2xl p-4 sm:p-5 flex items-center gap-3.5 shadow-lg">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-moe-gold/20 border border-moe-gold text-moe-gold flex items-center justify-center text-lg sm:text-xl shrink-0">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <div class="text-right">
+                        <span class="block text-[11px] sm:text-xs text-amber-200 font-bold">مديرة المدرسة</span>
+                        <span class="block text-base xs:text-lg sm:text-xl font-black text-white mt-0.5">أ. وضحة المطيري</span>
+                    </div>
+                </div>
+
+                <!-- Prepared By -->
+                <div class="bg-white/10 backdrop-blur-md border-2 border-moe-gold/60 rounded-2xl p-4 sm:p-5 flex items-center gap-3.5 shadow-lg">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-moe-gold text-moe-navy flex items-center justify-center text-lg sm:text-xl shrink-0 shadow">
+                        <i class="fa-solid fa-pen-nib"></i>
+                    </div>
+                    <div class="text-right">
+                        <span class="block text-[11px] sm:text-xs text-amber-200 font-bold">إعداد</span>
+                        <span class="block text-base xs:text-lg sm:text-xl font-black text-moe-goldLight mt-0.5">أ. مريم العنزي</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-7 pt-4 border-t border-white/15 text-[11px] sm:text-xs text-slate-300 leading-relaxed">
+                © جميع الحقوق محفوظة — ثانوية ليلى الغفارية - بنات | منصات وزارة التربية في الكويت
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Back to Top Button (Sized cleanly for mobile thumb) -->
+    <button id="back-to-top" onclick="window.scrollTo({top:0, behavior:'smooth'})" class="hidden fixed bottom-4 right-4 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-moe-navy text-moe-gold border border-moe-gold shadow-royal hover:bg-moe-royal transition flex items-center justify-center cursor-pointer" title="الأعلى">
+        <i class="fa-solid fa-arrow-up text-sm"></i>
+    </button>
+
+    <script>
+        // =========================================================================
+        // Strictly the 11 Requested MOE Platforms (With Step-by-Step & Full Narration)
+        // =========================================================================
+        const platforms = [
+            {
+                id: 'waw',
+                num: '01',
+                name: 'منصة واو',
+                icon: 'fa-solid fa-clipboard-user',
+                color: '#143F90',
+                desc: 'متابعة شؤون وأداء الطلبة خلال اليوم الدراسي (الحضور والغياب والتأخير، التقييم الصفي في كل حصة، وتقديم أعذار الغياب إلكترونياً وربط المعلم والإدارة وولي الأمر مع إشعارات تطبيق سهل).',
+                duration: 24,
+                narrationScript: 'منصة واو، لمتابعة شؤون وأداء الطالبات خلال اليوم الدراسي. أولاً، قومي بتسجيل الدخول بالحساب الوزاري الموحد، واختيار الفصل والحصة الدراسية. ثانياً، ارصدي الحضور أو الغياب والتأخير، وأدخلي التقييم الصفي للطالبات في كل حصة بضغطة زر. ثالثاً، يصل إشعار فوري لولي الأمر عبر تطبيق سهل، مع إمكانية رفع أعذار الغياب واعتمادها إلكترونياً بكل سهولة.',
+                steps: [
+                    {
+                        title: '١. تسجيل الدخول إلى منصة واو',
+                        caption: 'الدخول إلى منصة واو بالحساب الوزاري الموحد للمعلمة أو الإدارة، أو متابعة الإشعارات عبر تطبيق سهل لولي الأمر.',
+                        speech: 'منصة واو لمتابعة أداء الطالبات. أولاً، قومي بتسجيل الدخول بالحساب الوزاري الموحد، واختيار الفصل والحصة من الجدول اليومي.',
+                        icon: 'fa-solid fa-right-to-bracket',
+                        badge: 'الدخول الموحد للنظام',
+                        points: ['اختيار الفصل الدراسي والحصة من الجدول اليومي', 'ربط فوري ومباشر مع ملف الطالبة']
+                    },
+                    {
+                        title: '٢. رصد الحضور والغياب والتقييم الصفي',
+                        caption: 'رصد الحضور أو الغياب والتأخير في كل حصة دراسية مع إدخال التقييم الصفي والسلوكي للطالبات بضغطة زر.',
+                        speech: 'ثانياً، ارصدي الحضور أو الغياب والتأخير، وأدخلي التقييم الصفي للطالبات في كل حصة بضغطة زر.',
+                        icon: 'fa-solid fa-user-check',
+                        badge: 'رصد الحصة والتقييم الصفي',
+                        points: ['تسجيل الحضور والغياب والتأخير لكل حصة', 'تقييم المشاركة والأداء الصفي اليومي']
+                    },
+                    {
+                        title: '٣. إشعارات سهل وتقديم أعذار الغياب',
+                        caption: 'وصول إشعار فوري لولي الأمر عبر تطبيق سهل مع إمكانية رفع عذر الغياب الطبي أو الرسمي إلكترونياً لاعتماده.',
+                        speech: 'ثالثاً، يصل إشعار فوري لولي الأمر عبر تطبيق سهل، مع إمكانية رفع أعذار الغياب واعتمادها إلكترونياً بكل سهولة.',
+                        icon: 'fa-solid fa-bell',
+                        badge: 'إرفاق الأعذار وإشعار ولي الأمر',
+                        points: ['إشعار لحظي لولي الأمر في تطبيق سهل', 'تقديم وقبول أعذار الغياب إلكترونياً']
+                    }
+                ]
+            },
+            {
+                id: 'yaa',
+                num: '02',
+                name: 'منصة ياء',
+                icon: 'fa-solid fa-trophy',
+                color: '#B45309',
+                desc: 'المنصة الإلكترونية المخصصة للترشح لجوائز التميز وتكريم فئتي المعلم المتميز والمدارس المتميزة ورفع ملفات الإنجاز ومعايير التقييم المعتمدة.',
+                duration: 24,
+                narrationScript: 'منصة ياء، هي البوابة الرسمية للترشح لجوائز التميز التربوي بوزارة التربية. أولاً، سجلي الدخول في المنصة واختاري فئة الترشح، سواء للمعلم المتميز أو المدرسة المتميزة. ثانياً، استعرضي معايير التقييم المعتمدة، وارفعي ملفات الإنجاز والشواهد الرقمية لكل معيار. ثالثاً، أرسلي ملف الترشح النهائي إلى لجان التحكيم، وتابعي مراحل التقييم إلكترونياً بكل يسر.',
+                steps: [
+                    {
+                        title: '١. الدخول واختيار فئة جائزة التميز',
+                        caption: 'تسجيل الدخول في منصة ياء واختيار فئة الترشح سواء فئة المعلم المتميز أو فئة المدرسة المتميزة والاطلاع على الشروط.',
+                        speech: 'منصة ياء للترشح لجوائز التميز التربوي. أولاً، سجلي الدخول واختاري فئة الترشح للمعلم المتميز أو المدرسة المتميزة.',
+                        icon: 'fa-solid fa-medal',
+                        badge: 'اختيار فئة الترشح للجائزة',
+                        points: ['فئة المعلم المتميز', 'فئة المدارس المتميزة']
+                    },
+                    {
+                        title: '٢. استعراض المعايير ورفع ملفات الإنجاز',
+                        caption: 'تعبئة محاور ومعايير التقييم المعتمدة وإرفاق الشواهد والوثائق وملفات الإنجاز الرقمية لكل معيار.',
+                        speech: 'ثانياً، استعرضي معايير التقييم المعتمدة، وارفعي ملفات الإنجاز والشواهد الرقمية لكل معيار.',
+                        icon: 'fa-solid fa-cloud-arrow-up',
+                        badge: 'إرفاق الشواهد وملف الإنجاز',
+                        points: ['رفع الوثائق والشواهد المصنفة حسب المعايير', 'حفظ المسودة ومراجعة اكتمال الملفات']
+                    },
+                    {
+                        title: '٣. إرسال طلب الترشح ومتابعة التقييم',
+                        caption: 'اعتماد وإرسال ملف الترشح النهائي للجان التحكيم ومتابعة حالة الطلب ومراحل التقييم عبر لوحة المنصة.',
+                        speech: 'ثالثاً، أرسلي ملف الترشح النهائي إلى لجان التحكيم، وتابعي مراحل التقييم إلكترونياً بكل يسر.',
+                        icon: 'fa-solid fa-circle-check',
+                        badge: 'إرسال الملف للتحكيم الإلكتروني',
+                        points: ['تأكيد الإرسال النهائي قبل إغلاق باب الترشح', 'متابعة حالة التدقيق والنتائج إلكترونياً']
+                    }
+                ]
+            },
+            {
+                id: 'taa',
+                num: '03',
+                name: 'منصة تاء',
+                icon: 'fa-solid fa-chalkboard-user',
+                color: '#0F766E',
+                desc: 'الوجهة المركزية للتدريب والتطوير المهني لإعداد وتأهيل الكوادر التربوية والإدارية، التسجيل في الدورات التدريبية، متابعة الساعات التدريبية، والانضمام لقائمة المدربين.',
+                duration: 24,
+                narrationScript: 'منصة تاء، هي الوجهة المركزية للتدريب والتطوير المهني للكوادر التربوية والإدارية. أولاً، ادخلي إلى المنصة لاستعراض خطة الدورات والورش التدريبية المناسبة لتخصصك. ثانياً، سجلي مباشرة في الدورة المطلوبة، كما يمكنك التقديم للانضمام إلى قائمة المدربين المعتمدين. ثالثاً، تابعي سجل ساعاتك التدريبية المنجزة، وحملي شهادات الاجتياز الرقمية فوراً.',
+                steps: [
+                    {
+                        title: '١. الدخول واستعراض خطة الدورات التدريبية',
+                        caption: 'تسجيل الدخول إلى منصة تاء للتدريب والتطوير المهني واستعراض البرامج والورش التدريبية المتاحة للكوادر التربوية والإدارية.',
+                        speech: 'منصة تاء للتدريب والتطوير المهني. أولاً، ادخلي إلى المنصة لاستعراض خطة الدورات والورش التدريبية المناسبة لتخصصك.',
+                        icon: 'fa-solid fa-calendar-check',
+                        badge: 'تصفح البرامج والدورات المتاحة',
+                        points: ['فلترة الدورات حسب التخصص والمجال المهني', 'معرفة مواعيد ومقر أو رابط انعقاد الدورة']
+                    },
+                    {
+                        title: '٢. التسجيل في الدورة أو الانضمام كمدرب',
+                        caption: 'النقر على التسجيل في الدورة المناسبة، كما تتيح المنصة التقديم للانضمام إلى قائمة المدربين المعتمدين بالوزارة.',
+                        speech: 'ثانياً، سجلي مباشرة في الدورة المطلوبة، كما يمكنك التقديم للانضمام إلى قائمة المدربين المعتمدين.',
+                        icon: 'fa-solid fa-user-plus',
+                        badge: 'تأكيد التسجيل / طلب انضمام كمدرب',
+                        points: ['تسجيل مباشر في الدورات التدريبية', 'إمكانية التقديم لقائمة المدربين المعتمدين']
+                    },
+                    {
+                        title: '٣. متابعة الساعات التدريبية والشهادات',
+                        caption: 'متابعة سجل الحضور وإجمالي الساعات التدريبية المنجزة وتحميل شهادات اجتياز الدورات إلكترونياً.',
+                        speech: 'ثالثاً، تابعي سجل ساعاتك التدريبية المنجزة، وحملي شهادات الاجتياز الرقمية فوراً.',
+                        icon: 'fa-solid fa-certificate',
+                        badge: 'سجل الساعات وشهادات الاجتياز',
+                        points: ['احتساب تلقائي للساعات التدريبية المعتمدة', 'طباعة وتحميل شهادات التدريب الرقمية']
+                    }
+                ]
+            },
+            {
+                id: 'faa',
+                num: '04',
+                name: 'منصة فاء',
+                icon: 'fa-solid fa-calendar-star',
+                color: '#6D28D9',
+                desc: 'القناة الإلكترونية الرسمية المعتمدة لتقديم طلبات إقامة الفعاليات والأنشطة والحفلات المدرسية ودراستها وأخذ الموافقات المسبقة قبل التنفيذ.',
+                duration: 24,
+                narrationScript: 'منصة فاء، هي القناة الرسمية لتنظيم واعتماد الفعاليات والأنشطة المدرسية. أولاً، ادخلي بحساب المدرسة وقدمي طلباً جديداً لإقامة فعالية أو نشاط أو حفل مدرسي. ثانياً، أدخلي تفاصيل الموعد والمكان، وأرفقي البرنامج الزمني والمستندات المطلوبة. ثالثاً، تابعي دراسة الطلب إلكترونياً حتى صدور الموافقة الرسمية المسبقة قبل التنفيذ.',
+                steps: [
+                    {
+                        title: '١. إنشاء طلب إقامة فعالية أو نشاط مدرسي',
+                        caption: 'الدخول بحساب المدرسة في منصة فاء واختيار تقديم طلب جديد لإقامة فعالية أو نشاط أو حفل مدرسي.',
+                        speech: 'منصة فاء لاعتماد الفعاليات والأنشطة المدرسية. أولاً، ادخلي بحساب المدرسة وقدمي طلباً جديداً لإقامة فعالية أو حفل مدرسي.',
+                        icon: 'fa-solid fa-file-circle-plus',
+                        badge: 'تقديم طلب فعالية مدرسية جديدة',
+                        points: ['تحديد نوع النشاط أو الحفل المدرسي', 'تحديد الفئة المستهدفة وأهداف الفعالية']
+                    },
+                    {
+                        title: '٢. إدخال التفاصيل والمرفقات والبرنامج الزمني',
+                        caption: 'تعبئة بيانات وموعد ومكان الفعالية وإرفاق برنامج الحفل والجهات المشاركة لإرسالها للدراسة المختصة.',
+                        speech: 'ثانياً، أدخلي تفاصيل الموعد والمكان، وأرفقي البرنامج الزمني والمستندات المطلوبة.',
+                        icon: 'fa-solid fa-clipboard-list',
+                        badge: 'تعبئة البرنامج والمرفقات الرسمية',
+                        points: ['تحديد التاريخ والموقع داخل المدرسة', 'إرفاق فقرات النشاط والمستندات المطلوبة']
+                    },
+                    {
+                        title: '٣. متابعة دراسة الطلب واستلام الموافقة المسبقة',
+                        caption: 'متابعة مسار الطلب إلكترونياً حتى صدور الموافقة الرسمية المعتمدة قبل البدء بتنفيذ الفعالية.',
+                        speech: 'ثالثاً، تابعي دراسة الطلب إلكترونياً حتى صدور الموافقة الرسمية المسبقة قبل التنفيذ.',
+                        icon: 'fa-solid fa-stamp',
+                        badge: 'صدور الموافقة الرسمية قبل التنفيذ',
+                        points: ['إشعار فوري بحالة دراسة الطلب', 'حفظ وطباعة كتاب الموافقة الإلكترونية']
+                    }
+                ]
+            },
+            {
+                id: 'dal',
+                num: '05',
+                name: 'منصة دال',
+                icon: 'fa-solid fa-id-badge',
+                color: '#0369A1',
+                desc: 'منصة المعيّنين الجدد (من الكويتيين) لتحديث البيانات الوظيفية وإرفاق المستندات ومتابعة إجراءات التعيين وتحديد مركز العمل بسهولة.',
+                duration: 24,
+                narrationScript: 'منصة دال، هي المنصة المخصصة لإتمام إجراءات المعيّنين الجدد بوزارة التربية. أولاً، يتم تسجيل الدخول عبر الرقم المدني لتحديث واستكمال البيانات الشخصية والوظيفية. ثانياً، تُرفع الشهادات الدراسية والمستندات الرسمية إلكترونياً دون عناء المراجعة الورقية. ثالثاً، يمكن متابعة اعتماد التعيين ومعرفة المنطقة التعليمية ومركز العمل بكل يسر وسهولة.',
+                steps: [
+                    {
+                        title: '١. دخول المرشحين والمعيّنين الجدد بالرقم المدني',
+                        caption: 'تسجيل دخول المعيّنين الجدد من الكويتيين في منصة دال باستخدام الرقم المدني والمصادقة لتحديث الملف الوظيفي.',
+                        speech: 'منصة دال لإتمام إجراءات المعينين الجدد. أولاً، يتم تسجيل الدخول عبر الرقم المدني لتحديث البيانات الشخصية والوظيفية.',
+                        icon: 'fa-solid fa-address-card',
+                        badge: 'تسجيل دخول المعيّنين الجدد',
+                        points: ['التحقق من بيانات المرشح للتعيين', 'استكمال وتحديث البيانات الشخصية والوظيفية']
+                    },
+                    {
+                        title: '٢. إرفاق المستندات الرسمية المطلوبة للتعيين',
+                        caption: 'رفع صور المستندات والشهادات الدراسية والوثائق الشخصية المطلوبة بصيغة رقمية واضحة دون عناء المراجعة الورقية.',
+                        speech: 'ثانياً، ترفع الشهادات الدراسية والمستندات الرسمية إلكترونياً دون عناء المراجعة الورقية.',
+                        icon: 'fa-solid fa-file-arrow-up',
+                        badge: 'رفع مسوغات ومستندات التعيين',
+                        points: ['إرفاق المؤهل الدراسي والبطاقة المدنية والجنسية', 'رفع شهادة الحساب البنكي (IBAN) والصور الشخصية']
+                    },
+                    {
+                        title: '٣. متابعة إجراءات التعيين وتحديد مركز العمل',
+                        caption: 'متابعة حالة تدقيق الطلب واستلام إشعار تحديد المنطقة التعليمية ومركز العمل وموعد مباشرة العمل بسهولة.',
+                        speech: 'ثالثاً، يمكن متابعة اعتماد التعيين ومعرفة المنطقة التعليمية ومركز العمل بكل يسر وسهولة.',
+                        icon: 'fa-solid fa-building-circle-check',
+                        badge: 'اعتماد التعيين وتحديد مركز العمل',
+                        points: ['متابعة مراحل الفحص والاعتماد الإداري', 'معرفة المدرسة أو مركز العمل المحدد إلكترونياً']
+                    }
+                ]
+            },
+            {
+                id: 'astasheer',
+                num: '06',
+                name: 'منصة استشير',
+                icon: 'fa-solid fa-hand-holding-heart',
+                color: '#0D9488',
+                desc: 'منصة لتقديم الاستشارات الاجتماعية والنفسية والتربوية والأسرية للطلبة وأولياء أمورهم بسرية تامة بإشراف اختصاصيين من إدارة الخدمات الاجتماعية والنفسية.',
+                duration: 24,
+                narrationScript: 'منصة استشير، لتقديم الدعم والاستشارات النفسية والاجتماعية والتربوية للطالبات وأولياء الأمور. أولاً، افتحي المنصة واختاري مجال الاستشارة المطلوبة، سواء كانت تربوية أو نفسية أو أسرية. ثانياً، اكتبي تفاصيل الاستشارة أو احجزي موعداً إرشادياً في بيئة آمنة تضمن الخصوصية والسرية التامة. ثالثاً، ستتلقين التوجيه والدعم المتخصص من كوادر إدارة الخدمات الاجتماعية والنفسية.',
+                steps: [
+                    {
+                        title: '١. الدخول لمنصة استشير واختيار نوع الاستشارة',
+                        caption: 'فتح منصة استشير من قبل الطالبة أو ولي الأمر واختيار مجال الاستشارة: نفسية، اجتماعية، تربوية، أو أسرية.',
+                        speech: 'منصة استشير للدعم والاستشارات التربوية والنفسية. أولاً، افتحي المنصة واختاري مجال الاستشارة المطلوبة.',
+                        icon: 'fa-solid fa-comments',
+                        badge: 'تحديد نوع الاستشارة المطلوبة',
+                        points: ['استشارات تربوية ونفسية واجتماعية وأسرية', 'واجهة سهلة ومباشرة للطالبات وأولياء الأمور']
+                    },
+                    {
+                        title: '٢. حجز موعد أو كتابة الاستشارة بسرية تامة',
+                        caption: 'كتابة تفاصيل الاستشارة أو حجز جلسة إرشادية ضمن بيئة رقمية آمنة تضمن الخصوصية والسرية التامة.',
+                        speech: 'ثانياً، اكتبي تفاصيل الاستشارة أو احجزي موعداً إرشادياً في بيئة آمنة تضمن الخصوصية والسرية التامة.',
+                        icon: 'fa-solid fa-shield-heart',
+                        badge: 'إرسال الاستشارة بخصوصية وسرية تامة',
+                        points: ['حماية كاملة لخصوصية وسرية البيانات', 'تحديد الوقت المناسب للتواصل الإرشادي']
+                    },
+                    {
+                        title: '٣. التواصل مع اختصاصيي الخدمات الاجتماعية والنفسية',
+                        caption: 'تلقّي الرد والتوجيه التربوي والنفسي المتخصص من كوادر إدارة الخدمات الاجتماعية والنفسية بوزارة التربية.',
+                        speech: 'ثالثاً، ستتلقين التوجيه والدعم المتخصص من كوادر إدارة الخدمات الاجتماعية والنفسية بوزارة التربية.',
+                        icon: 'fa-solid fa-user-doctor',
+                        badge: 'توجيه متخصص من الاختصاصيين',
+                        points: ['إشراف مباشر من إدارة الخدمات الاجتماعية والنفسية', 'متابعة الحالة وتقديم الحلول التربوية الداعمة']
+                    }
+                ]
+            },
+            {
+                id: 'scouts',
+                num: '07',
+                name: 'منصة الكشفية',
+                icon: 'fa-solid fa-compass',
+                color: '#15803D',
+                desc: 'البوابة الخاصة بالحركة الكشفية والإرشادية وتوجيه الكشافة لتسجيل الفرق الكشفية والأنشطة والمعسكرات وتنمية المهارات البدنية والثقافية والتطوعية للطلبة.',
+                duration: 24,
+                narrationScript: 'منصة الكشفية، هي البوابة الرقمية للحركة الكشفية والإرشادية بمدارس وزارة التربية. أولاً، ادخلي إلى البوابة لاستعراض خطة الأنشطة والمعسكرات والبرامج الإرشادية المعتمدة. ثانياً، قومي بتسجيل الفرقة المدرسية وإدراج أسماء المرشدات والطالبات المشاركات في الأنشطة. ثالثاً، وثقي المشاركات والمهارات التطوعية والقيادية المكتسبة طوال العام الدراسي.',
+                steps: [
+                    {
+                        title: '١. الدخول لبوابة الحركة الكشفية والإرشادية',
+                        caption: 'الدخول إلى منصة الكشفية الخاصة بتوجيه الكشافة والمرشدات واستعراض البرامج والأنشطة الكشفية المعتمدة.',
+                        speech: 'منصة الكشفية للحركة الكشفية والإرشادية. أولاً، ادخلي إلى البوابة لاستعراض خطة الأنشطة والمعسكرات المعتمدة.',
+                        icon: 'fa-solid fa-campground',
+                        badge: 'بوابة الفرق الكشفية والإرشادية',
+                        points: ['تصفح خطة الأنشطة والمعسكرات الكشفية', 'خدمات خاصة بالفرق الإرشادية والكشفية المدرسية']
+                    },
+                    {
+                        title: '٢. تسجيل الفرق الكشفية والطالبات المشاركات',
+                        caption: 'تسجيل بيانات الفرقة المدرسية وأسماء المرشدات والطالبات المشاركات في البرامج التطوعية والثقافية والبدنية.',
+                        speech: 'ثانياً، قومي بتسجيل الفرقة المدرسية وإدراج أسماء المرشدات والطالبات المشاركات في الأنشطة.',
+                        icon: 'fa-solid fa-users',
+                        badge: 'تسجيل الفرق والمرشدات بالمدرسة',
+                        points: ['إدراج أعضاء الفرقة الكشفية / الإرشادية', 'اختيار المسابقات والملتقيات والمعسكرات']
+                    },
+                    {
+                        title: '٣. توثيق المشاركات وشارات الهواية والمهارات',
+                        caption: 'متابعة مشاركات الفرقة وتوثيق الإنجازات والمهارات التطوعية والقيادية المكتسبة خلال العام الدراسي.',
+                        speech: 'ثالثاً، وثقي المشاركات والمهارات التطوعية والقيادية المكتسبة طوال العام الدراسي.',
+                        icon: 'fa-solid fa-award',
+                        badge: 'توثيق المعسكرات والمهارات التطوعية',
+                        points: ['رصد الأنشطة البدنية والثقافية والتطوعية', 'إصدار سجلات المشاركة الكشفية المعتمدة']
+                    }
+                ]
+            },
+            {
+                id: 'mawhoub',
+                num: '08',
+                name: 'منصة موهوب',
+                icon: 'fa-solid fa-wand-magic-sparkles',
+                color: '#C2410C',
+                desc: 'منظومة مشروع مدارس الموهوبين لاكتشاف ورعاية الطلبة الموهوبين، التسجيل لاختبارات الكشف عن الموهبة، وتقديم الهيئتين التعليمية والإدارية للعمل في مدارس الموهوبين.',
+                duration: 24,
+                narrationScript: 'منصة موهوب، هي منظومة مشروع مدارس الموهوبين لاكتشاف ورعاية الطلبة المتميزين. أولاً، افتحي المنصة واختاري مسار تسجيل الطلبة لاختبارات الموهبة، أو مسار تقديم الكوادر التعليمية والإدارية. ثانياً، عبئي استمارة الترشيح وأرفقي شواهد التفوق والابتكار أو الخبرات المهنية المطلوبة. ثالثاً، تابعي مواعيد مقاييس الكشف عن الموهبة والمقابلات ونتائج القبول عبر المنصة.',
+                steps: [
+                    {
+                        title: '١. الدخول لمنصة موهوب واختيار مسار التقديم',
+                        caption: 'فتح منصة مشروع مدارس الموهوبين واختيار إما تسجيل طالب لاختبارات الموهبة أو تقديم الهيئتين التعليمية والإدارية.',
+                        speech: 'منصة موهوب لمشروع مدارس الموهوبين. أولاً، افتحي المنصة واختاري مسار تسجيل الطلبة، أو مسار الكوادر التعليمية والإدارية.',
+                        icon: 'fa-solid fa-lightbulb',
+                        badge: 'مسار الطلبة / مسار الكوادر التعليمية والإدارية',
+                        points: ['التسجيل لاكتشاف ورعاية الطلبة الموهوبين', 'تقديم المعلمين والإداريين للعمل بمدارس الموهوبين']
+                    },
+                    {
+                        title: '٢. تعبئة استمارة الترشيح وإرفاق المؤهلات والشواهد',
+                        caption: 'إدخال البيانات المطلوبة وإرفاق الشهادات وشواهد التفوق والابتكار للطلبة أو الخبرات المهنية للهيئة التعليمية.',
+                        speech: 'ثانياً، عبئي استمارة الترشيح وأرفقي شواهد التفوق والابتكار أو الخبرات المهنية المطلوبة.',
+                        icon: 'fa-solid fa-file-signature',
+                        badge: 'تعبئة الاستمارة وإرفاق الشواهد',
+                        points: ['التأكد من استيفاء شروط ومعايير القبول', 'رفع المستندات الداعمة للموهبة أو الخبرة']
+                    },
+                    {
+                        title: '٣. حجز مواعيد مقاييس واختبارات الكشف عن الموهبة',
+                        caption: 'متابعة حالة الطلب واستلام مواعيد اختبارات الكشف عن الموهبة والمقابلات الشخصية ونتائج القبول.',
+                        speech: 'ثالثاً، تابعي مواعيد مقاييس الكشف عن الموهبة والمقابلات ونتائج القبول عبر المنصة.',
+                        icon: 'fa-solid fa-star',
+                        badge: 'مواعيد اختبارات الموهبة والقبول',
+                        points: ['تحديد موعد ومقر اختبار مقياس الموهبة', 'متابعة نتائج القبول في برامج الرعاية']
+                    }
+                ]
+            },
+            {
+                id: 'teams',
+                num: '09',
+                name: 'منصة تيمز',
+                icon: 'fa-solid fa-video',
+                color: '#4338CA',
+                desc: 'منصة الفصول الافتراضية والاجتماعات التربوية ومتابعة الواجبات والاختبارات الإلكترونية والتواصل المباشر بين الطالبات والمعلمات.',
+                duration: 24,
+                narrationScript: 'منصة مايكروسوفت تيمز، للفصول الافتراضية والتواصل التعليمي المباشر. أولاً، سجلي الدخول بالبريد المدرسي الموحد التابع لوزارة التربية وكلمة المرور الخاصة بك. ثانياً، ادخلي إلى الفرق الدراسية أو التقويم لحضور الحصص الافتراضية والاجتماعات ومتابعة قنوات المواد. ثالثاً، افتحي تبويب الواجبات لحل التكليفات والاختبارات الإلكترونية وإرسالها للمعلمة.',
+                steps: [
+                    {
+                        title: '١. تسجيل الدخول بالحساب المدرسي الموحد',
+                        caption: 'فتح تطبيق مايكروسوفت تيمز وتسجيل الدخول بالبريد الوزاري الموحد (@moe.edu.kw) وكلمة المرور الخاصة بالطالبة أو المعلمة.',
+                        speech: 'منصة مايكروسوفت تيمز للفصول الافتراضية. أولاً، سجلي الدخول بالبريد المدرسي الموحد التابع لوزارة التربية وكلمة المرور.',
+                        icon: 'fa-solid fa-user-lock',
+                        badge: 'الدخول بحساب @moe.edu.kw',
+                        points: ['حساب الطالبة يبدأ بـ s وحساب المعلمة يبدأ بـ t', 'متوفر على الحاسوب والآيباد والهواتف الذكية']
+                    },
+                    {
+                        title: '٢. دخول الفرق الدراسية وحضور الاجتماعات والحصص',
+                        caption: 'اختيار تبويب الفرق (Teams) أو التقويم للانضمام للفصول الافتراضية والاجتماعات التربوية ومتابعة قنوات المواد.',
+                        speech: 'ثانياً، ادخلي إلى الفرق الدراسية أو التقويم لحضور الحصص الافتراضية والاجتماعات ومتابعة قنوات المواد.',
+                        icon: 'fa-solid fa-users-rectangle',
+                        badge: 'الفصول الافتراضية وقنوات المواد',
+                        points: ['حضور الحصص والاجتماعات المباشرة', 'التواصل التربوي المباشر مع المعلمات']
+                    },
+                    {
+                        title: '٣. حل وتسليم الواجبات والاختبارات الإلكترونية',
+                        caption: 'فتح تبويب الواجبات (Assignments) لحل التكليفات والاختبارات القصيرة والضغط على زر إرسال (Turn in).',
+                        speech: 'ثالثاً، افتحي تبويب الواجبات لحل التكليفات والاختبارات الإلكترونية وإرسالها للمعلمة.',
+                        icon: 'fa-solid fa-file-circle-check',
+                        badge: 'تسليم الواجبات والاختبارات القصيرة',
+                        points: ['إرفاق ملفات الحل أو الإجابة على نماذج Forms', 'استلام الدرجات والملاحظات التشجيعية من المعلمة']
+                    }
+                ]
+            },
+            {
+                id: 'elibrary',
+                num: '10',
+                name: 'المكتبة الإلكترونية',
+                icon: 'fa-solid fa-book-open-reader',
+                color: '#1E56B8',
+                desc: 'منصة تعليمية تضم الكتب المدرسية الرقمية والوسائل التعليمية المقروءة والمسموعة والإثرائية لرفع الثروة اللغوية وجودة التعليم للطلبة والمعلمين وأولياء الأمور.',
+                duration: 24,
+                narrationScript: 'المكتبة الإلكترونية، هي منصة الكتب المدرسية الرقمية والمصادر التعليمية الإثرائية. أولاً، ادخلي إلى المكتبة وحددي المرحلة الثانوية والصف والفصل الدراسي. ثانياً، اختاري المادة الدراسية لتصفح الكتاب المدرسي مباشرة بجودة عالية، أو تحميله كملف رقمي. ثالثاً، استفيدي من الوسائل المقروءة والمسموعة المصممة لإثراء الحصيلة اللغوية والمعرفية.',
+                steps: [
+                    {
+                        title: '١. الدخول للمكتبة الإلكترونية واختيار المرحلة والصف',
+                        caption: 'فتح منصة المكتبة الإلكترونية لوزارة التربية وتحديد المرحلة الثانوية والصف الدراسي والفصل الدراسي الأول أو الثاني.',
+                        speech: 'المكتبة الإلكترونية للكتب المدرسية الرقمية. أولاً، ادخلي إلى المكتبة وحددي المرحلة الثانوية والصف والفصل الدراسي.',
+                        icon: 'fa-solid fa-layer-group',
+                        badge: 'تحديد المرحلة الثانوية والصف الدراسي',
+                        points: ['الصف العاشر والحادي عشر والثاني عشر (علمي/أدبي)', 'وصول سهل للطالبات والمعلمات وأولياء الأمور']
+                    },
+                    {
+                        title: '٢. تصفح الكتب المدرسية الرقمية وتحميلها PDF',
+                        caption: 'اختيار المادة الدراسية لتصفح الكتاب المدرسي مباشرة بجودة عالية أو تحميله بصيغة PDF للمذاكرة في أي وقت.',
+                        speech: 'ثانياً، اختاري المادة الدراسية لتصفح الكتاب المدرسي مباشرة بجودة عالية، أو تحميله على جهازك.',
+                        icon: 'fa-solid fa-file-pdf',
+                        badge: 'قراءة وتحميل الكتب المدرسية الرقمية',
+                        points: ['نسخ رقمية مطابقة للطبعة الوزارية المعتمدة', 'إمكانية التحميل للقراءة بدون اتصال بالإنترنت']
+                    },
+                    {
+                        title: '٣. الاستفادة من الوسائل المقروءة والمسموعة والإثرائية',
+                        caption: 'استعراض القصص والمحتوى المسموع والمرئي والوسائل الإثرائية المصممة لتنمية الثروة اللغوية وجودة التعلم.',
+                        speech: 'ثالثاً، استفيدي من الوسائل المقروءة والمسموعة المصممة لإثراء الحصيلة اللغوية والمعرفية.',
+                        icon: 'fa-solid fa-headphones-simple',
+                        badge: 'مصادر مقروءة ومسموعة وإثرائية',
+                        points: ['مواد سمعية وبصرية مساندة للمنهج', 'إثراء الحصيلة اللغوية والمعرفية للطالبات']
+                    }
+                ]
+            },
+            {
+                id: 'ballegh',
+                num: '11',
+                name: 'برنامج بَلِّغ',
+                icon: 'fa-solid fa-screwdriver-wrench',
+                color: '#334155',
+                desc: 'تطبيق ونظام إدارة البلاغات الفنية والإدارية والصيانة (Help Desk) داخل المدارس الحكومية والمنشآت التعليمية لتسجيل الأعطال والبلاغات وتصنيفها ومتابعة حالة إنجازها لحظة بلحظة.',
+                duration: 24,
+                narrationScript: 'برنامج بَلِّغ، هو النظام المعتمد لإدارة بلاغات الصيانة والدعم الفني داخل المدارس. أولاً، افتحي البرنامج بحساب المدرسة واضغطي على إنشاء بلاغ جديد لتسجيل أي عطل فني أو إداري. ثانياً، حددي تصنيف البلاغ كالتكييف أو الكهرباء أو الشبكات، مع تحديد الموقع وإرفاق صورة توضيحية. ثالثاً، تابعي حالة معالجة وإنجاز البلاغ لحظة بلحظة حتى إتمام الإصلاح وإغلاق الطلب.',
+                steps: [
+                    {
+                        title: '١. فتح برنامج بَلِّغ وتسجيل بلاغ جديد بالمدرسة',
+                        caption: 'الدخول إلى نظام أو تطبيق بَلِّغ بحساب المدرسة والضغط على إنشاء بلاغ جديد لتسجيل عطل فني أو طلب صيانة.',
+                        speech: 'برنامج بلغ لإدارة بلاغات الصيانة والدعم الفني. أولاً، افتحي البرنامج بحساب المدرسة واضغطي على إنشاء بلاغ جديد.',
+                        icon: 'fa-solid fa-triangle-exclamation',
+                        badge: 'فتح تذكرة بلاغ جديدة (Help Desk)',
+                        points: ['واجهة مخصصة للمدارس والمنشآت التعليمية', 'تسجيل سريع للأعطال الطارئة والدورية']
+                    },
+                    {
+                        title: '٢. تصنيف نوع البلاغ وتحديد الموقع وإرفاق صورة',
+                        caption: 'تحديد تصنيف البلاغ (تكييف، كهرباء، شبكات ودعم فني، صيانة مدنية أو إدارية) مع كتابة الوصف وإرفاق صورة العطل.',
+                        speech: 'ثانياً، حددي تصنيف البلاغ كالتكييف أو الكهرباء أو الشبكات، مع تحديد الموقع وإرفاق صورة توضيحية.',
+                        icon: 'fa-solid fa-camera',
+                        badge: 'تصنيف العطل وإرفاق الصور التوضيحية',
+                        points: ['تصنيف دقيق لتوجيه البلاغ للجهة المختصة فوراً', 'تحديد موقع العطل داخل مرافق المدرسة']
+                    },
+                    {
+                        title: '٣. متابعة حالة إنجاز البلاغ لحظة بلحظة',
+                        caption: 'الحصول على رقم مرجعي للبلاغ ومتابعة حالته (قيد المعالجة / تم الإنجاز) وتأكيد إغلاق البلاغ بعد إتمام الإصلاح.',
+                        speech: 'ثالثاً، تابعي حالة معالجة وإنجاز البلاغ لحظة بلحظة حتى إتمام الإصلاح وإغلاق الطلب.',
+                        icon: 'fa-solid fa-clock-rotate-left',
+                        badge: 'تتبع حالة الإنجاز حتى إغلاق البلاغ',
+                        points: ['متابعة فورية لمراحل المعالجة والصيانة', 'توثيق كامل لسجل الصيانة في المدرسة']
+                    }
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // Mobile & Google Sites Safe Storage + Local WAV First + Kore Female TTS
+        // =========================================================================
+        const STORAGE_KEY = 'laila_11_platforms_videos_v2';
+        const LOGO_STORAGE_KEY = 'laila_school_custom_logo_v1';
+        const FEMALE_VOICE_NAME = 'Kore';
+        // Tiny silent WAV for synchronous iOS Safari audio unlock on user tap
+        const SILENT_WAV = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+
+        let customVideos = {};
+        let sessionBlobs = {};
+        const players = {};
+        const ttsAudioCache = {};      // ObjectURL cache per platform
+        const ttsBlobCache = {};       // WAV Blob cache per platform (shared with download button)
+        const ttsPendingRequests = {}; // In-flight request deduplication
+        const localWavCache = {};      // { [id]: { available: true/false, url: './waw.wav', duration: number } }
+        let geminiTtsUnavailable = false;
+        let isBatchDownloading = false;
+
+        function safeStorageGet(key) {
+            try { return localStorage.getItem(key); } catch (e) { return null; }
+        }
+        function safeStorageSet(key, val) {
+            try { localStorage.setItem(key, val); return true; } catch (e) { return false; }
+        }
+        function safeStorageRemove(key) {
+            try { localStorage.removeItem(key); } catch (e) {}
+        }
+
+        // Custom School Logo Persistence
+        function applyLogoState(dataUrl) {
+            const headerImg = document.getElementById('custom-school-logo-img');
+            const headerSvg = document.getElementById('default-school-logo-svg');
+            const footerImg = document.getElementById('footer-custom-logo-img');
+            const footerSvg = document.getElementById('footer-default-logo-svg');
+            const resetBtn = document.getElementById('reset-logo-btn');
+
+            if (dataUrl) {
+                if (headerImg) { headerImg.src = dataUrl; headerImg.classList.remove('hidden'); }
+                if (headerSvg) headerSvg.classList.add('hidden');
+                if (footerImg) { footerImg.src = dataUrl; footerImg.classList.remove('hidden'); }
+                if (footerSvg) footerSvg.classList.add('hidden');
+                if (resetBtn) resetBtn.classList.remove('hidden');
+            } else {
+                if (headerImg) { headerImg.src = ''; headerImg.classList.add('hidden'); }
+                if (headerSvg) headerSvg.classList.remove('hidden');
+                if (footerImg) { footerImg.src = ''; footerImg.classList.add('hidden'); }
+                if (footerSvg) footerSvg.classList.remove('hidden');
+                if (resetBtn) resetBtn.classList.add('hidden');
+            }
+        }
+
+        function loadSavedLogo() {
+            const savedLogo = safeStorageGet(LOGO_STORAGE_KEY);
+            if (savedLogo) applyLogoState(savedLogo);
+        }
+
+        function handleLogoUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                safeStorageSet(LOGO_STORAGE_KEY, dataUrl);
+                applyLogoState(dataUrl);
+                showToast('تم تثبيت شعار المدرسة بنجاح');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetCustomLogo() {
+            safeStorageRemove(LOGO_STORAGE_KEY);
+            applyLogoState(null);
+            showToast('تمت استعادة شعار المدرسة المدمج');
+        }
+
+        function base64ToArrayBuffer(base64) {
+            const binaryString = window.atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        function pcmToWav(pcm16, sampleRate = 24000) {
+            const numChannels = 1;
+            const bitsPerSample = 16;
+            const byteRate = sampleRate * numChannels * (bitsPerSample / 8);
+            const blockAlign = numChannels * (bitsPerSample / 8);
+            const dataSize = pcm16.length * 2;
+            const buffer = new ArrayBuffer(44 + dataSize);
+            const view = new DataView(buffer);
+
+            const writeStr = (offset, str) => {
+                for (let i = 0; i < str.length; i++) {
+                    view.setUint8(offset + i, str.charCodeAt(i));
+                }
+            };
+
+            writeStr(0, 'RIFF');
+            view.setUint32(4, 36 + dataSize, true);
+            writeStr(8, 'WAVE');
+            writeStr(12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, numChannels, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, byteRate, true);
+            view.setUint16(32, blockAlign, true);
+            view.setUint16(34, bitsPerSample, true);
+            writeStr(36, 'data');
+            view.setUint32(40, dataSize, true);
+
+            let offset = 44;
+            for (let i = 0; i < pcm16.length; i++, offset += 2) {
+                view.setInt16(offset, pcm16[i], true);
+            }
+            return new Blob([buffer], { type: 'audio/wav' });
+        }
+
+        // =========================================================================
+        // 1) Local Adjacent WAV Loader (Checks <id>.wav next to index.html FIRST,
+        //    even if geminiTtsUnavailable === true)
+        // =========================================================================
+        function getAdjacentWavPath(id) {
+            return `${id}.wav`;
+        }
+
+        function loadAudioSourceIntoElement(audioEl, srcUrl, timeoutMs = 4500) {
+            return new Promise((resolve, reject) => {
+                let settled = false;
+                const timer = setTimeout(() => {
+                    if (settled) return;
+                    settled = true;
+                    cleanup();
+                    reject(new Error(`انتهت مهلة تحميل الملف الصوتي (${srcUrl})`));
+                }, timeoutMs);
+
+                const onReady = () => {
+                    if (settled) return;
+                    if (audioEl.duration && isFinite(audioEl.duration) && audioEl.duration > 0.4) {
+                        settled = true;
+                        cleanup();
+                        resolve(audioEl.duration);
+                    }
+                };
+
+                const onError = () => {
+                    if (settled) return;
+                    settled = true;
+                    cleanup();
+                    reject(new Error(`تعذر قراءة الملف الصوتي (${srcUrl})`));
+                };
+
+                const cleanup = () => {
+                    clearTimeout(timer);
+                    audioEl.removeEventListener('loadedmetadata', onReady);
+                    audioEl.removeEventListener('canplay', onReady);
+                    audioEl.removeEventListener('durationchange', onReady);
+                    audioEl.removeEventListener('error', onError);
+                };
+
+                audioEl.addEventListener('loadedmetadata', onReady);
+                audioEl.addEventListener('canplay', onReady);
+                audioEl.addEventListener('durationchange', onReady);
+                audioEl.addEventListener('error', onError);
+
+                audioEl.src = srcUrl;
+                audioEl.load();
+
+                if (audioEl.readyState >= 1 && audioEl.duration && isFinite(audioEl.duration) && audioEl.duration > 0.4) {
+                    onReady();
+                }
+            });
+        }
+
+        // Background metadata probe so local <id>.wav duration is synced immediately if present
+        function probeLocalWavMetadata(p) {
+            const wavPath = getAdjacentWavPath(p.id);
+            const probe = new Audio();
+            probe.preload = 'metadata';
+            loadAudioSourceIntoElement(probe, wavPath, 3000)
+                .then((dur) => {
+                    localWavCache[p.id] = { available: true, url: wavPath, duration: dur };
+                    const st = players[p.id];
+                    if (st && !st.playing && st.elapsed === 0) {
+                        st.duration = dur;
+                        updateBar(p.id);
+                    }
+                })
+                .catch(() => {
+                    localWavCache[p.id] = { available: false, url: wavPath, duration: null };
+                });
+        }
+
+        // =========================================================================
+        // 2) Gemini Kore Female TTS Generator (No API key hardcoded in code)
+        // =========================================================================
+        async function fetchKoreWavBlob(platform, forceAttempt = false) {
+            if (geminiTtsUnavailable && !forceAttempt) {
+                throw new Error('خدمة توليد الصوت غير متاحة في هذه البيئة الخارجية');
+            }
+
+            const cacheKey = `${platform.id}_female_kore_v4`;
+            if (ttsBlobCache[cacheKey]) {
+                return ttsBlobCache[cacheKey];
+            }
+            if (ttsPendingRequests[cacheKey]) {
+                return ttsPendingRequests[cacheKey];
+            }
+
+            const apiKey = ""; // Strictly empty - never store an API key inside the code
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+            const promptText = `Say in a clear, warm, realistic, and fluent Arabic female educator voice at a natural steady pace: ${platform.narrationScript}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: promptText }] }],
+                generationConfig: {
+                    responseModalities: ["AUDIO"],
+                    speechConfig: {
+                        voiceConfig: {
+                            prebuiltVoiceConfig: { voiceName: FEMALE_VOICE_NAME }
+                        }
+                    }
+                },
+                model: "gemini-2.5-flash-preview-tts"
+            };
+
+            const requestPromise = (async () => {
+                let lastError = null;
+                const delays = [1200, 2500, 4500];
+
+                for (let attempt = 0; attempt <= delays.length; attempt++) {
+                    try {
+                        const response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        if (!response.ok) {
+                            let apiErrMsg = `HTTP ${response.status}`;
+                            try {
+                                const errJson = await response.json();
+                                if (errJson?.error?.message) {
+                                    apiErrMsg = `HTTP ${response.status}: ${errJson.error.message}`;
+                                }
+                            } catch (e) {
+                                try {
+                                    const errTxt = await response.text();
+                                    if (errTxt) apiErrMsg = `HTTP ${response.status}: ${errTxt.slice(0, 140)}`;
+                                } catch (_) {}
+                            }
+
+                            if (response.status === 400 || response.status === 401 || response.status === 403) {
+                                if (!forceAttempt) geminiTtsUnavailable = true;
+                                throw new Error(apiErrMsg);
+                            }
+
+                            // Retry on 429 rate limit or 5xx transient server error
+                            if ((response.status === 429 || response.status >= 500) && attempt < delays.length) {
+                                await new Promise(r => setTimeout(r, delays[attempt]));
+                                continue;
+                            }
+                            throw new Error(apiErrMsg);
+                        }
+
+                        const result = await response.json();
+                        const candidate = result?.candidates?.[0];
+                        const part = candidate?.content?.parts?.[0];
+                        const audioData = part?.inlineData?.data;
+                        const mimeType = part?.inlineData?.mimeType || 'audio/L16;rate=24000';
+
+                        if (!audioData) {
+                            const finishReason = candidate?.finishReason ? ` (${candidate.finishReason})` : '';
+                            throw new Error(`لم يتم إرجاع بيانات صوتية من النموذج${finishReason}`);
+                        }
+
+                        const rateMatch = mimeType.match(/rate=(\d+)/);
+                        const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+                        const pcmBuffer = base64ToArrayBuffer(audioData);
+                        const pcm16 = new Int16Array(pcmBuffer);
+                        const wavBlob = pcmToWav(pcm16, sampleRate);
+
+                        ttsBlobCache[cacheKey] = wavBlob;
+                        if (!ttsAudioCache[cacheKey]) {
+                            ttsAudioCache[cacheKey] = URL.createObjectURL(wavBlob);
+                        }
+                        return wavBlob;
+                    } catch (err) {
+                        lastError = err;
+                        if (attempt < delays.length && /Failed to fetch|NetworkError/i.test(String(err?.message || ''))) {
+                            await new Promise(r => setTimeout(r, delays[attempt]));
+                            continue;
+                        }
+                        break;
+                    }
+                }
+
+                throw lastError || new Error('خطأ غير معروف أثناء توليد الصوت');
+            })();
+
+            ttsPendingRequests[cacheKey] = requestPromise;
+            try {
+                return await requestPromise;
+            } finally {
+                delete ttsPendingRequests[cacheKey];
+            }
+        }
+
+        async function generateRealisticArabicTTS(platform) {
+            const cacheKey = `${platform.id}_female_kore_v4`;
+            if (ttsAudioCache[cacheKey]) return ttsAudioCache[cacheKey];
+            const wavBlob = await fetchKoreWavBlob(platform, false);
+            if (!ttsAudioCache[cacheKey]) {
+                ttsAudioCache[cacheKey] = URL.createObjectURL(wavBlob);
+            }
+            return ttsAudioCache[cacheKey];
+        }
+
+        function warmUpAudio(id) {
+            // Do not call remote TTS if local adjacent WAV is already present
+            if (localWavCache[id]?.available) return;
+            if (geminiTtsUnavailable) return;
+            const p = platforms.find(item => item.id === id);
+            if (!p) return;
+            const cacheKey = `${p.id}_female_kore_v4`;
+            if (!ttsAudioCache[cacheKey] && !ttsPendingRequests[cacheKey]) {
+                generateRealisticArabicTTS(p).catch(() => {});
+            }
+        }
+
+        // =========================================================================
+        // 3) Temporary "تنزيل الأصوات" Batch Generator & Downloader (Kore Female WAV)
+        // =========================================================================
+        function triggerBlobDownload(blob, filename) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.style.display = 'none';
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => {
+                a.remove();
+                URL.revokeObjectURL(url);
+            }, 4000);
+        }
+
+        function closeVoicesPanel() {
+            const panel = document.getElementById('voices-download-panel');
+            if (panel) panel.classList.add('hidden');
+        }
+
+        function upsertVoiceStatusRow(platform, state, detailMsg = '') {
+            const list = document.getElementById('voices-status-list');
+            if (!list) return;
+            let row = document.getElementById(`voice-dl-row-${platform.id}`);
+            if (!row) {
+                row = document.createElement('div');
+                row.id = `voice-dl-row-${platform.id}`;
+                row.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/5 border border-white/10';
+                list.appendChild(row);
+            }
+
+            if (state === 'loading') {
+                row.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/5 border border-moe-gold/40 text-amber-100';
+                row.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-spinner animate-spin text-moe-gold"></i>
+                        <span class="font-bold">${platform.name}</span>
+                        <span dir="ltr" class="text-[11px] font-mono text-slate-300">(${platform.id}.wav)</span>
+                    </div>
+                    <span class="text-[11px] text-amber-200">جاري التوليد بصوت Kore...</span>
+                `;
+            } else if (state === 'success') {
+                row.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-100';
+                row.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+                        <span class="font-bold">${platform.name}</span>
+                        <span dir="ltr" class="text-[11px] font-mono text-emerald-300">${platform.id}.wav</span>
+                    </div>
+                    <button type="button" onclick="downloadSingleVoice('${platform.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-700/60 hover:bg-emerald-600 text-[11px] font-bold text-white cursor-pointer">
+                        تنزيل مجدداً
+                    </button>
+                `;
+            } else if (state === 'error') {
+                row.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-3 py-2 rounded-xl bg-red-950/70 border border-red-400/60 text-red-100';
+                row.innerHTML = `
+                    <div class="space-y-0.5">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-triangle-exclamation text-red-400"></i>
+                            <span class="font-bold">${platform.name} (${platform.id}.wav)</span>
+                        </div>
+                        <p class="text-[11px] text-red-200 break-words leading-relaxed">سبب الخطأ: ${detailMsg}</p>
+                    </div>
+                    <button type="button" onclick="downloadSingleVoice('${platform.id}')" class="self-end sm:self-center shrink-0 px-2.5 py-1 rounded-lg bg-red-700 hover:bg-red-600 text-[11px] font-bold text-white cursor-pointer">
+                        إعادة المحاولة
+                    </button>
+                `;
+            }
+        }
+
+        async function downloadSingleVoice(id) {
+            const p = platforms.find(item => item.id === id);
+            if (!p) return;
+            const panel = document.getElementById('voices-download-panel');
+            if (panel) panel.classList.remove('hidden');
+
+            upsertVoiceStatusRow(p, 'loading');
+            try {
+                const wavBlob = await fetchKoreWavBlob(p, true);
+                triggerBlobDownload(wavBlob, `${p.id}.wav`);
+                upsertVoiceStatusRow(p, 'success');
+                showToast(`تم تنزيل ${p.id}.wav بنجاح`);
+            } catch (err) {
+                const reason = err?.message || String(err);
+                upsertVoiceStatusRow(p, 'error', reason);
+                showToast(`فشل ${p.id}.wav: ${reason}`, 'error');
+            }
+        }
+
+        async function downloadAllVoices() {
+            if (isBatchDownloading) return;
+            isBatchDownloading = true;
+
+            const btn = document.getElementById('btn-download-voices');
+            const icon = document.getElementById('icon-download-voices');
+            const label = document.getElementById('label-download-voices');
+            const panel = document.getElementById('voices-download-panel');
+            const title = document.getElementById('voices-panel-title');
+            const prog = document.getElementById('voices-progress-bar');
+            const list = document.getElementById('voices-status-list');
+
+            if (panel) panel.classList.remove('hidden');
+            if (list) list.innerHTML = '';
+            if (prog) prog.style.width = '0%';
+            if (icon) icon.className = 'fa-solid fa-spinner animate-spin';
+            if (btn) btn.classList.add('opacity-80');
+
+            let successCount = 0;
+            let failCount = 0;
+
+            for (let i = 0; i < platforms.length; i++) {
+                const p = platforms[i];
+                if (label) label.textContent = `جاري (${i + 1}/${platforms.length})...`;
+                if (title) title.textContent = `جاري توليد وتنزيل (${i + 1} من ${platforms.length}): ${p.id}.wav`;
+
+                upsertVoiceStatusRow(p, 'loading');
+
+                try {
+                    const wavBlob = await fetchKoreWavBlob(p, true);
+                    triggerBlobDownload(wavBlob, `${p.id}.wav`);
+                    upsertVoiceStatusRow(p, 'success');
+                    successCount++;
+                } catch (err) {
+                    failCount++;
+                    const reason = err?.message || String(err);
+                    upsertVoiceStatusRow(p, 'error', reason);
+                    showToast(`فشل ${p.id}.wav: ${reason}`, 'error');
+                }
+
+                const pct = Math.round(((i + 1) / platforms.length) * 100);
+                if (prog) prog.style.width = `${pct}%`;
+
+                // Gentle spacing between downloads so browsers allow all 11 files and API limits stay healthy
+                if (i < platforms.length - 1) {
+                    await new Promise(r => setTimeout(r, 1100));
+                }
+            }
+
+            if (icon) icon.className = 'fa-solid fa-download';
+            if (label) label.textContent = 'تنزيل الأصوات';
+            if (btn) btn.classList.remove('opacity-80');
+
+            if (failCount === 0) {
+                if (title) title.textContent = `اكتمل تنزيل جميع ملفات الصوت بنجاح (${successCount}/${platforms.length}) — ضعيها بجانب index.html`;
+                showToast('تم تنزيل جميع الأصوات (11 ملف WAV) بصوت Kore بنجاح');
+            } else {
+                if (title) title.textContent = `اكتمل التنزيل: نجح ${successCount} وفشل ${failCount} (راجعي سبب الخطأ بالأسفل)`;
+            }
+
+            isBatchDownloading = false;
+        }
+
+        // =========================================================================
+        // Smart Fallback Speech Picker (Used ONLY if both <id>.wav & Kore TTS fail)
+        // =========================================================================
+        function pickBestFemaleArabicVoice() {
+            if (!('speechSynthesis' in window)) return null;
+            const voices = window.speechSynthesis.getVoices() || [];
+            const arVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('ar'));
+            if (!arVoices.length) return null;
+
+            const femaleNatural = arVoices.find(v => /zariyah|salma|fatima|amira|alia|noura|layla|laila|mariam|hoda|rana|female/i.test(v.name) && /natural|online|premium|enhanced/i.test(v.name));
+            if (femaleNatural) return femaleNatural;
+
+            const femaleStandard = arVoices.find(v => /zariyah|salma|fatima|amira|alia|noura|layla|laila|mariam|hoda|rana|female/i.test(v.name));
+            if (femaleStandard) return femaleStandard;
+
+            const nonMale = arVoices.find(v => !/hamed|shakir|maged|tarik|naayf|omar|male/i.test(v.name));
+            return nonMale || arVoices[0];
+        }
+
+        function speakCurrentStepFallback(id, stepIdx) {
+            const st = players[id];
+            if (!st || !st.playing || st.muted || !('speechSynthesis' in window)) return;
+            const step = st.data.steps[stepIdx];
+            if (!step) return;
+
+            try {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(step.speech || step.caption);
+                u.lang = 'ar-SA';
+                u.rate = 0.96;
+                u.pitch = 1.05;
+                const bestFemale = pickBestFemaleArabicVoice();
+                if (bestFemale) u.voice = bestFemale;
+                window.speechSynthesis.speak(u);
+            } catch (e) {}
+        }
+
+        function stopAllSpeech() {
+            if ('speechSynthesis' in window) {
+                try { window.speechSynthesis.cancel(); } catch (e) {}
+            }
+        }
+
+        function loadSavedVideos() {
+            const raw = safeStorageGet(STORAGE_KEY);
+            if (raw) {
+                try { customVideos = JSON.parse(raw) || {}; } catch (e) { customVideos = {}; }
+            }
+        }
+
+        function persistVideos() {
+            if (!safeStorageSet(STORAGE_KEY, JSON.stringify(customVideos))) {
+                showToast('ملاحظة: التخزين المؤقت مقيد داخل هذا الإطار', 'error');
+            }
+        }
+
+        function showToast(msg, type = 'success') {
+            const box = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            const style = type === 'error'
+                ? 'bg-red-700 border-red-400'
+                : 'bg-moe-navy border-moe-gold';
+            el.className = `pointer-events-auto flex items-center gap-2 px-4 py-2.5 rounded-xl text-white text-xs sm:text-sm font-bold shadow-xl border ${style} transition-all duration-300`;
+            el.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation text-red-200' : 'fa-circle-check text-moe-gold'}"></i><span>${msg}</span>`;
+            box.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                setTimeout(() => el.remove(), 300);
+            }, 3500);
+        }
+
+        function parseYouTubeEmbed(url) {
+            if (!url) return null;
+            const match = url.trim().match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?|shorts)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/i);
+            return match && match[1] ? `https://www.youtube.com/embed/${match[1]}?rel=0&playsinline=1` : null;
+        }
+
+        function formatTime(sec) {
+            const s = Math.max(0, Math.floor(sec));
+            const m = Math.floor(s / 60);
+            const r = s % 60;
+            return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+        }
+
+        function scrollToPlatform(id) {
+            const el = document.getElementById(`card-${id}`);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // =========================================================================
+        // Render Quick Navigation & All 11 Platform Cards (Mobile Proportioned)
+        // =========================================================================
+        function renderQuickNav() {
+            const nav = document.getElementById('quick-nav');
+            nav.innerHTML = platforms.map(p => `
+                <button type="button" onclick="scrollToPlatform('${p.id}')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold text-moe-navy bg-slate-100 hover:bg-moe-navy hover:text-white active:scale-95 transition whitespace-nowrap flex items-center gap-1.5 shrink-0 cursor-pointer">
+                    <span class="text-[10px] text-moe-goldDark font-black">${p.num}</span>
+                    <span>${p.name}</span>
+                </button>
+            `).join('');
+        }
+
+        function renderPlatforms() {
+            const list = document.getElementById('platforms-list');
+            const query = (document.getElementById('search-input').value || '').trim().toLowerCase();
+
+            Object.keys(players).forEach(k => {
+                if (players[k]) {
+                    if (players[k].timer) clearInterval(players[k].timer);
+                    if (players[k].audio) {
+                        players[k].audio.pause();
+                        players[k].audio = null;
+                    }
+                    players[k].playing = false;
+                }
+            });
+            stopAllSpeech();
+
+            const filtered = platforms.filter(p => {
+                if (!query) return true;
+                return (p.name + ' ' + p.desc).toLowerCase().includes(query);
+            });
+
+            const empty = document.getElementById('empty-state');
+            if (filtered.length === 0) {
+                list.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            list.innerHTML = filtered.map(p => createPlatformHTML(p)).join('');
+            filtered.forEach(p => initPlayer(p));
+        }
+
+        function createPlatformHTML(p) {
+            const custom = sessionBlobs[p.id] || customVideos[p.id] || null;
+            const ytUrl = custom && custom.type === 'url' ? parseYouTubeEmbed(custom.value) : null;
+            const knownDuration = localWavCache[p.id]?.duration || p.duration;
+
+            let videoArea = '';
+
+            if (custom) {
+                if (ytUrl) {
+                    videoArea = `
+                        <div class="rounded-2xl overflow-hidden border border-slate-200 bg-black shadow-md">
+                            <div class="aspect-video w-full">
+                                <iframe src="${ytUrl}" title="${p.name}" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    videoArea = `
+                        <div class="rounded-2xl overflow-hidden border border-slate-200 bg-black shadow-md">
+                            <video controls playsinline class="w-full aspect-video bg-black">
+                                <source src="${custom.value}" type="video/mp4">
+                                متصفحك لا يدعم تشغيل الفيديو.
+                            </video>
+                        </div>
+                    `;
+                }
+            } else {
+                const stepDots = p.steps.map((s, idx) => `
+                    <button type="button" onclick="goToStep('${p.id}', ${idx})" id="step-pill-${p.id}-${idx}" class="px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition cursor-pointer ${idx === 0 ? 'bg-moe-gold text-moe-navy shadow-sm' : 'bg-white/10 text-slate-200 hover:bg-white/20'}">
+                        خطوة ${idx + 1}
+                    </button>
+                `).join('');
+
+                videoArea = `
+                    <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-md bg-slate-950">
+                        <!-- Responsive Video Canvas: Auto-expands on mobile phones so nothing ever clips -->
+                        <div onclick="togglePlay('${p.id}')" class="video-canvas min-h-[345px] xs:min-h-[360px] sm:aspect-video sm:min-h-[375px] w-full p-3.5 xs:p-4 sm:p-6 flex flex-col justify-between gap-3 cursor-pointer select-none relative">
+                            <div class="subtle-dots absolute inset-0 opacity-50 pointer-events-none"></div>
+
+                            <!-- Top Step Indicator + Live Voice Equalizer -->
+                            <div class="relative z-10 flex items-center justify-between gap-2 flex-wrap">
+                                <div class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-white/10 border border-white/15 text-amber-200 text-[11px] sm:text-xs font-bold">
+                                    <i class="fa-solid fa-circle-play text-moe-gold"></i>
+                                    <span>شرح ${p.name}</span>
+                                    <div id="eq-${p.id}" class="hidden items-end gap-0.5 h-3.5 mr-1">
+                                        <span class="eq-bar"></span>
+                                        <span class="eq-bar"></span>
+                                        <span class="eq-bar"></span>
+                                        <span class="eq-bar"></span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-1" onclick="event.stopPropagation()">
+                                    ${stepDots}
+                                </div>
+                            </div>
+
+                            <!-- Center Animated Slide Card -->
+                            <div class="relative z-10 my-auto py-1 flex items-center justify-center">
+                                <div id="slide-card-${p.id}" class="w-full max-w-md bg-white/95 text-slate-800 rounded-2xl p-3.5 sm:p-5 shadow-2xl border-2 border-moe-gold/60 transition-all duration-300">
+                                    <div class="flex items-center gap-2.5 sm:gap-3 pb-2.5 mb-2.5 border-b border-slate-200">
+                                        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl text-white flex items-center justify-center text-base sm:text-lg shadow shrink-0" style="background-color: ${p.color}">
+                                            <i id="slide-icon-${p.id}" class="${p.steps[0].icon}"></i>
+                                        </div>
+                                        <h4 id="slide-title-${p.id}" class="text-xs xs:text-sm sm:text-base font-black text-moe-navy leading-snug">${p.steps[0].title}</h4>
+                                    </div>
+
+                                    <div id="slide-points-${p.id}" class="space-y-1.5 mb-2.5 text-[11px] xs:text-xs sm:text-sm">
+                                        ${p.steps[0].points.map(pt => `
+                                            <div class="bg-slate-100 rounded-xl px-2.5 sm:px-3 py-1.5 font-semibold text-slate-700 flex items-center gap-2">
+                                                <i class="fa-solid fa-check text-moe-royal text-[10px] sm:text-xs shrink-0"></i>
+                                                <span class="leading-relaxed">${pt}</span>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+
+                                    <div class="bg-moe-navy text-white rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+                                        <span id="slide-badge-${p.id}" class="text-[11px] sm:text-xs font-extrabold text-amber-200 truncate">${p.steps[0].badge}</span>
+                                        <span class="relative w-6 h-6 rounded-full bg-moe-gold text-moe-navy flex items-center justify-center text-[11px] pointer-pulse shrink-0">
+                                            <i class="fa-solid fa-hand-pointer"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Loading AI Voice Overlay -->
+                            <div id="overlay-loading-${p.id}" onclick="event.stopPropagation()" class="hidden absolute inset-0 z-30 bg-slate-950/80 backdrop-blur-sm flex-col items-center justify-center text-center px-4">
+                                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full border-4 border-moe-gold/30 border-t-moe-gold animate-spin mb-3"></div>
+                                <p class="text-amber-200 text-xs sm:text-sm font-extrabold">جاري تجهيز الشرح الصوتي...</p>
+                                <p class="text-slate-300 text-[11px] mt-1">صوت نسائي عربي واضح ومتصل</p>
+                            </div>
+
+                            <!-- Crisp Play Overlay when Paused (High contrast on mobile screens) -->
+                            <div id="overlay-play-${p.id}" class="absolute inset-0 z-20 bg-slate-950/65 backdrop-blur-[2px] flex flex-col items-center justify-center px-4 text-center transition-opacity duration-300">
+                                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-moe-gold text-moe-navy flex items-center justify-center text-xl sm:text-2xl shadow-gold border-4 border-white active:scale-95 hover:scale-105 transition">
+                                    <i class="fa-solid fa-play mr-[-2px]"></i>
+                                </div>
+                                <span class="mt-2.5 px-3.5 py-1.5 rounded-full bg-moe-navy/95 text-white text-[11px] xs:text-xs font-bold border border-moe-gold/60 inline-flex items-center gap-1.5 shadow-lg">
+                                    <i class="fa-solid fa-microphone-lines text-moe-gold"></i>
+                                    <span>اضغطي لتشغيل الفيديو والشرح الصوتي</span>
+                                </span>
+                            </div>
+
+                            <!-- Bottom Subtitle Caption -->
+                            <div class="relative z-10 bg-slate-950/90 border border-moe-gold/30 rounded-xl px-3 py-2 text-center">
+                                <p id="slide-caption-${p.id}" class="text-[11px] xs:text-xs sm:text-sm font-bold text-white leading-relaxed">
+                                    ${p.steps[0].caption}
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Touch-Friendly Mobile Video Controls Bar -->
+                        <div class="bg-slate-900 text-white px-3 sm:px-4 py-2.5 border-t border-white/10">
+                            <!-- Scrubber Bar (Taller touch hit area) -->
+                            <div class="w-full py-1.5 cursor-pointer mb-1.5" onclick="seekBar(event, '${p.id}')">
+                                <div class="w-full bg-slate-700 h-1.5 sm:h-2 rounded-full overflow-hidden">
+                                    <div id="prog-${p.id}" class="bg-moe-gold h-full w-0 transition-all duration-150"></div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between gap-1.5 flex-wrap">
+                                <div class="flex items-center gap-1.5 sm:gap-2">
+                                    <button type="button" onclick="togglePlay('${p.id}')" id="btn-play-${p.id}" class="px-3 sm:px-3.5 py-2 rounded-xl bg-moe-gold hover:bg-amber-400 active:scale-95 text-moe-navy font-extrabold text-xs flex items-center gap-1.5 transition cursor-pointer">
+                                        <i class="fa-solid fa-play"></i>
+                                        <span>تشغيل</span>
+                                    </button>
+                                    <button type="button" onclick="restartVideo('${p.id}')" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-slate-200 flex items-center justify-center text-xs transition cursor-pointer" title="إعادة التشغيل">
+                                        <i class="fa-solid fa-rotate-right"></i>
+                                    </button>
+                                    <button type="button" onclick="toggleMute('${p.id}')" id="btn-mute-${p.id}" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 text-amber-200 flex items-center justify-center text-xs transition cursor-pointer" title="تشغيل/كتم الصوت">
+                                        <i class="fa-solid fa-volume-high"></i>
+                                    </button>
+                                    <span id="time-${p.id}" dir="ltr" class="text-[11px] sm:text-xs font-mono text-slate-300 mr-0.5">
+                                        00:00 / ${formatTime(knownDuration)}
+                                    </span>
+                                </div>
+
+                                <button type="button" onclick="toggleReplaceBox('${p.id}')" class="text-slate-400 hover:text-moe-gold p-2 text-xs flex items-center gap-1 transition cursor-pointer" title="إدراج رابط فيديو خارجي أو ملف MP4">
+                                    <i class="fa-solid fa-gear"></i>
+                                    <span class="hidden xs:inline text-[11px]">تغيير الفيديو</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            return `
+                <section id="card-${p.id}" onmouseenter="warmUpAudio('${p.id}')" class="scroll-mt-14 bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-royal overflow-hidden">
+                    <!-- Platform Title & Brief Description -->
+                    <div class="p-4 sm:p-6 border-b border-slate-100">
+                        <div class="flex items-center justify-between gap-2.5">
+                            <div class="flex items-center gap-3">
+                                <div class="relative shrink-0">
+                                    <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl text-white flex items-center justify-center text-lg sm:text-xl shadow-md" style="background-color: ${p.color}">
+                                        <i class="${p.icon}"></i>
+                                    </div>
+                                    <span class="absolute -top-1.5 -right-1.5 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-moe-gold text-moe-navy font-black text-[10px] sm:text-[11px] flex items-center justify-center border-2 border-white">
+                                        ${p.num}
+                                    </span>
+                                </div>
+                                <h2 class="text-lg xs:text-xl sm:text-2xl font-black text-moe-navy">${p.name}</h2>
+                            </div>
+
+                            ${custom ? `
+                                <button type="button" onclick="toggleReplaceBox('${p.id}')" class="text-slate-400 hover:text-moe-royal p-2 rounded-lg text-xs cursor-pointer" title="إعدادات الفيديو">
+                                    <i class="fa-solid fa-gear"></i>
+                                </button>
+                            ` : ''}
+                        </div>
+
+                        <p class="mt-2.5 sm:mt-3 text-slate-600 text-xs xs:text-sm sm:text-base leading-relaxed">
+                            ${p.desc}
+                        </p>
+                    </div>
+
+                    <!-- Video Player Area -->
+                    <div class="p-3 sm:p-6 bg-slate-50/60">
+                        ${videoArea}
+
+                        <!-- Optional Video Replacement Box (YouTube / MP4) -->
+                        <div id="replace-box-${p.id}" class="hidden mt-3 bg-amber-50/90 border border-moe-gold/60 rounded-2xl p-3 sm:p-3.5">
+                            <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
+                                <span class="text-xs font-extrabold text-moe-navy flex items-center gap-1.5">
+                                    <i class="fa-solid fa-video text-moe-royal"></i>
+                                    <span>استبدال الفيديو برابط YouTube أو ملف MP4</span>
+                                </span>
+                                ${custom ? `
+                                    <button type="button" onclick="restoreDefaultVideo('${p.id}')" class="text-xs font-bold text-red-600 hover:underline cursor-pointer">
+                                        استعادة الفيديو التلقائي
+                                    </button>
+                                ` : ''}
+                            </div>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <input id="url-in-${p.id}" type="url" dir="ltr" value="${custom && custom.type === 'url' ? custom.value : ''}" placeholder="https://www.youtube.com/watch?v=..." class="flex-1 px-3 py-2.5 rounded-xl border border-amber-300 bg-white text-xs focus:outline-none focus:border-moe-royal">
+                                <div class="flex gap-2">
+                                    <button type="button" onclick="applyCustomUrl('${p.id}')" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-moe-navy hover:bg-moe-royal text-white text-xs font-bold transition cursor-pointer">
+                                        حفظ الرابط
+                                    </button>
+                                    <label class="flex-1 sm:flex-none px-3.5 py-2.5 rounded-xl bg-white hover:bg-amber-100 text-moe-navy border border-moe-gold text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5">
+                                        <i class="fa-solid fa-upload text-moe-royal"></i>
+                                        <span>ملف MP4</span>
+                                        <input type="file" accept="video/mp4,video/webm,video/*" class="hidden" onchange="applyLocalFile(event, '${p.id}')">
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        // =========================================================================
+        // Audio-Synced Player:
+        // Priority 1: Local <id>.wav next to index.html (ALWAYS checked first, even if geminiTtsUnavailable is true)
+        // Priority 2: Gemini Kore Female WAV TTS (in preview environment)
+        // Priority 3: Browser SpeechSynthesis fallback (only if neither WAV exists nor TTS available)
+        // =========================================================================
+        function initPlayer(p) {
+            const cachedLocalDur = localWavCache[p.id]?.duration;
+            players[p.id] = {
+                playing: false,
+                loading: false,
+                muted: false,
+                elapsed: 0,
+                duration: cachedLocalDur || p.duration,
+                stepIndex: 0,
+                timer: null,
+                audio: null,
+                audioVoiceKey: null,
+                usingFallback: false,
+                data: p
+            };
+        }
+
+        function attachAudioSyncListeners(id, audio) {
+            const st = players[id];
+            if (!st) return;
+
+            const syncDuration = () => {
+                if (audio.duration && isFinite(audio.duration) && audio.duration > 0.4) {
+                    st.duration = audio.duration;
+                    updateBar(id);
+                }
+            };
+
+            audio.addEventListener('loadedmetadata', syncDuration);
+            audio.addEventListener('durationchange', syncDuration);
+
+            audio.addEventListener('timeupdate', () => {
+                if (!st.playing) return;
+                if (audio.duration && isFinite(audio.duration) && audio.duration > 0.4) {
+                    st.duration = audio.duration;
+                }
+                st.elapsed = audio.currentTime;
+                syncSlidesWithElapsed(id, false);
+            });
+
+            audio.addEventListener('ended', () => {
+                if (audio.duration && isFinite(audio.duration) && audio.duration > 0.4) {
+                    st.duration = audio.duration;
+                }
+                st.elapsed = st.duration;
+                syncSlidesWithElapsed(id, false);
+                pauseVideo(id, true);
+            });
+        }
+
+        function setEqualizerVisible(id, visible) {
+            const eq = document.getElementById(`eq-${id}`);
+            if (!eq) return;
+            if (visible) {
+                eq.classList.remove('hidden');
+                eq.classList.add('inline-flex');
+            } else {
+                eq.classList.add('hidden');
+                eq.classList.remove('inline-flex');
+            }
+        }
+
+        function setLoadingOverlay(id, isLoading) {
+            const loader = document.getElementById(`overlay-loading-${id}`);
+            const playOv = document.getElementById(`overlay-play-${id}`);
+            if (!loader) return;
+            if (isLoading) {
+                loader.classList.remove('hidden');
+                loader.classList.add('flex');
+                if (playOv) playOv.classList.add('opacity-0', 'pointer-events-none');
+            } else {
+                loader.classList.add('hidden');
+                loader.classList.remove('flex');
+            }
+        }
+
+        function pauseOthers(activeId) {
+            Object.keys(players).forEach(id => {
+                if (id !== activeId && players[id] && (players[id].playing || players[id].loading)) {
+                    players[id].loading = false;
+                    setLoadingOverlay(id, false);
+                    pauseVideo(id);
+                }
+            });
+        }
+
+        function togglePlay(id) {
+            const st = players[id];
+            if (!st || st.loading) return;
+            if (st.playing) {
+                pauseVideo(id);
+            } else {
+                startVideo(id);
+            }
+        }
+
+        function restartVideo(id) {
+            const st = players[id];
+            if (!st || st.loading) return;
+            pauseVideo(id);
+            st.elapsed = 0;
+            st.stepIndex = 0;
+            if (st.audio && st.audioVoiceKey) {
+                try { st.audio.currentTime = 0; } catch (e) {}
+            }
+            renderStepSlide(id, 0);
+            updateBar(id);
+            startVideo(id);
+        }
+
+        async function startVideo(id) {
+            const st = players[id];
+            if (!st || st.loading) return;
+            pauseOthers(id);
+
+            if (st.elapsed >= st.duration - 0.15) {
+                st.elapsed = 0;
+                st.stepIndex = 0;
+                if (st.audio && st.audioVoiceKey) {
+                    try { st.audio.currentTime = 0; } catch (e) {}
+                }
+                renderStepSlide(id, 0);
+                updateBar(id);
+            }
+
+            // Synchronous mobile user-gesture audio unlock (iOS Safari & Android Chrome)
+            let unlockedAudio = st.audio;
+            if (!unlockedAudio) {
+                try {
+                    unlockedAudio = new Audio(SILENT_WAV);
+                    unlockedAudio.playsInline = true;
+                    unlockedAudio.muted = false;
+                    const unlockPromise = unlockedAudio.play();
+                    if (unlockPromise && unlockPromise.catch) unlockPromise.catch(() => {});
+                } catch (e) {
+                    unlockedAudio = new Audio();
+                }
+            }
+
+            if (!st.audio || !st.audioVoiceKey) {
+                st.loading = true;
+                setLoadingOverlay(id, true);
+                const btn = document.getElementById(`btn-play-${id}`);
+                if (btn) btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i><span>تحضير...</span>`;
+
+                let resolvedAudio = null;
+                let resolvedKey = null;
+
+                try {
+                    const audioCandidate = unlockedAudio || new Audio();
+                    audioCandidate.pause();
+                    audioCandidate.preload = 'auto';
+                    audioCandidate.volume = 1.0;
+                    audioCandidate.muted = st.muted;
+
+                    // STEP 1: ALWAYS try local adjacent <id>.wav next to index.html FIRST,
+                    // regardless of whether geminiTtsUnavailable is true or false!
+                    if (localWavCache[id]?.available !== false) {
+                        try {
+                            const localUrl = getAdjacentWavPath(id);
+                            const localDur = await loadAudioSourceIntoElement(audioCandidate, localUrl, 3500);
+                            localWavCache[id] = { available: true, url: localUrl, duration: localDur };
+                            st.duration = localDur;
+                            resolvedAudio = audioCandidate;
+                            resolvedKey = `local_${id}_wav`;
+                        } catch (localErr) {
+                            localWavCache[id] = { available: false, url: getAdjacentWavPath(id), duration: null };
+                        }
+                    }
+
+                    // STEP 2: If local <id>.wav is not found alongside index.html, try Gemini Kore Female TTS
+                    if (!resolvedAudio && !geminiTtsUnavailable) {
+                        try {
+                            const wavUrl = await generateRealisticArabicTTS(st.data);
+                            const ttsDur = await loadAudioSourceIntoElement(audioCandidate, wavUrl, 5000);
+                            st.duration = ttsDur;
+                            resolvedAudio = audioCandidate;
+                            resolvedKey = `${id}_female_kore_v4`;
+                        } catch (ttsErr) {
+                            resolvedAudio = null;
+                        }
+                    }
+
+                    if (!st.loading) return;
+
+                    if (resolvedAudio) {
+                        attachAudioSyncListeners(id, resolvedAudio);
+                        if (st.elapsed > 0 && st.elapsed < st.duration) {
+                            try { resolvedAudio.currentTime = st.elapsed; } catch (e) {}
+                        }
+                        st.audio = resolvedAudio;
+                        st.audioVoiceKey = resolvedKey;
+                        st.usingFallback = false;
+                        updateBar(id);
+                    } else {
+                        st.usingFallback = true;
+                        st.audio = null;
+                        st.audioVoiceKey = null;
+                    }
+                } finally {
+                    st.loading = false;
+                    setLoadingOverlay(id, false);
+                }
+            }
+
+            st.playing = true;
+            const overlay = document.getElementById(`overlay-play-${id}`);
+            const btn = document.getElementById(`btn-play-${id}`);
+            if (overlay) overlay.classList.add('opacity-0', 'pointer-events-none');
+            if (btn) btn.innerHTML = `<i class="fa-solid fa-pause"></i><span>إيقاف</span>`;
+            setEqualizerVisible(id, !st.muted);
+
+            if (st.audio && !st.usingFallback) {
+                st.audio.muted = st.muted;
+                if (st.audio.duration && isFinite(st.audio.duration) && st.audio.duration > 0.4) {
+                    st.duration = st.audio.duration;
+                }
+                syncSlidesWithElapsed(id, false);
+
+                try {
+                    await st.audio.play();
+                } catch (playErr) {
+                    pauseVideo(id);
+                    return;
+                }
+
+                clearInterval(st.timer);
+                st.timer = setInterval(() => {
+                    if (!st.playing || !st.audio) return;
+                    if (st.audio.duration && isFinite(st.audio.duration) && st.audio.duration > 0.4) {
+                        st.duration = st.audio.duration;
+                    }
+                    st.elapsed = st.audio.currentTime;
+                    syncSlidesWithElapsed(id, false);
+                }, 100);
+            } else {
+                // Fallback browser speech only if no local WAV file AND no Kore API available
+                speakCurrentStepFallback(id, st.stepIndex);
+                clearInterval(st.timer);
+                st.timer = setInterval(() => {
+                    st.elapsed += 0.15;
+                    if (st.elapsed >= st.duration) {
+                        st.elapsed = st.duration;
+                        updateBar(id);
+                        pauseVideo(id, true);
+                        return;
+                    }
+                    syncSlidesWithElapsed(id, true);
+                }, 150);
+            }
+        }
+
+        function syncSlidesWithElapsed(id, triggerStepVoice = false) {
+            const st = players[id];
+            if (!st) return;
+            updateBar(id);
+            const total = st.data.steps.length;
+            const safeDuration = st.duration > 0 ? st.duration : st.data.duration;
+            const clampedRatio = Math.max(0, Math.min(0.9999, st.elapsed / safeDuration));
+            const idx = Math.min(total - 1, Math.floor(clampedRatio * total));
+            if (idx !== st.stepIndex) {
+                st.stepIndex = idx;
+                renderStepSlide(id, idx);
+                if (triggerStepVoice && st.usingFallback) {
+                    speakCurrentStepFallback(id, idx);
+                }
+            }
+        }
+
+        function pauseVideo(id, ended = false) {
+            const st = players[id];
+            if (!st) return;
+            st.playing = false;
+            clearInterval(st.timer);
+            setEqualizerVisible(id, false);
+
+            if (st.audio) {
+                try { st.audio.pause(); } catch (e) {}
+            }
+            if (st.usingFallback) {
+                stopAllSpeech();
+            }
+
+            const overlay = document.getElementById(`overlay-play-${id}`);
+            const btn = document.getElementById(`btn-play-${id}`);
+            if (overlay) overlay.classList.remove('opacity-0', 'pointer-events-none');
+            if (btn) {
+                btn.innerHTML = ended
+                    ? `<i class="fa-solid fa-rotate-right"></i><span>إعادة</span>`
+                    : `<i class="fa-solid fa-play"></i><span>تشغيل</span>`;
+            }
+        }
+
+        function toggleMute(id) {
+            const st = players[id];
+            if (!st) return;
+            st.muted = !st.muted;
+            const btn = document.getElementById(`btn-mute-${id}`);
+            if (st.audio) {
+                st.audio.muted = st.muted;
+            }
+            if (st.muted) {
+                if (st.usingFallback) stopAllSpeech();
+                setEqualizerVisible(id, false);
+                if (btn) btn.innerHTML = `<i class="fa-solid fa-volume-xmark text-slate-400"></i>`;
+            } else {
+                if (st.playing) setEqualizerVisible(id, true);
+                if (btn) btn.innerHTML = `<i class="fa-solid fa-volume-high"></i>`;
+                if (st.playing && st.usingFallback) {
+                    speakCurrentStepFallback(id, st.stepIndex);
+                }
+            }
+        }
+
+        function goToStep(id, idx) {
+            const st = players[id];
+            if (!st || st.loading) return;
+            st.stepIndex = idx;
+            const targetTime = (idx / st.data.steps.length) * st.duration + 0.05;
+            st.elapsed = targetTime;
+            if (st.audio && st.audioVoiceKey) {
+                try { st.audio.currentTime = Math.min(st.duration - 0.08, targetTime); } catch (e) {}
+            }
+            renderStepSlide(id, idx);
+            updateBar(id);
+            if (!st.playing) {
+                startVideo(id);
+            } else if (st.usingFallback) {
+                speakCurrentStepFallback(id, idx);
+            }
+        }
+
+        function seekBar(event, id) {
+            const st = players[id];
+            if (!st || st.loading) return;
+            const rect = event.currentTarget.getBoundingClientRect();
+            const clickFromRight = rect.right - event.clientX;
+            const ratio = Math.max(0, Math.min(1, clickFromRight / rect.width));
+            const newTime = ratio * st.duration;
+            st.elapsed = newTime;
+            if (st.audio && st.audioVoiceKey) {
+                try { st.audio.currentTime = Math.min(st.duration - 0.05, newTime); } catch (e) {}
+            }
+            const idx = Math.min(st.data.steps.length - 1, Math.floor(Math.min(0.9999, ratio) * st.data.steps.length));
+            const changed = idx !== st.stepIndex;
+            st.stepIndex = idx;
+            renderStepSlide(id, idx);
+            updateBar(id);
+            if (changed && st.playing && st.usingFallback) {
+                speakCurrentStepFallback(id, idx);
+            }
+        }
+
+        function updateBar(id) {
+            const st = players[id];
+            if (!st) return;
+            const pct = st.duration > 0 ? Math.min(100, (st.elapsed / st.duration) * 100) : 0;
+            const bar = document.getElementById(`prog-${id}`);
+            const timeEl = document.getElementById(`time-${id}`);
+            if (bar) bar.style.width = `${pct}%`;
+            if (timeEl) timeEl.textContent = `${formatTime(st.elapsed)} / ${formatTime(st.duration)}`;
+        }
+
+        function renderStepSlide(id, idx) {
+            const st = players[id];
+            if (!st) return;
+            const step = st.data.steps[idx];
+            if (!step) return;
+
+            const card = document.getElementById(`slide-card-${id}`);
+            const icon = document.getElementById(`slide-icon-${id}`);
+            const title = document.getElementById(`slide-title-${id}`);
+            const points = document.getElementById(`slide-points-${id}`);
+            const badge = document.getElementById(`slide-badge-${id}`);
+            const caption = document.getElementById(`slide-caption-${id}`);
+
+            if (card) {
+                card.classList.add('scale-[0.98]', 'opacity-90');
+                setTimeout(() => card.classList.remove('scale-[0.98]', 'opacity-90'), 150);
+            }
+            if (icon) icon.className = step.icon;
+            if (title) title.textContent = step.title;
+            if (badge) badge.textContent = step.badge;
+            if (caption) caption.textContent = step.caption;
+            if (points) {
+                points.innerHTML = step.points.map(pt => `
+                    <div class="bg-slate-100 rounded-xl px-2.5 sm:px-3 py-1.5 font-semibold text-slate-700 flex items-center gap-2">
+                        <i class="fa-solid fa-check text-moe-royal text-[10px] sm:text-xs shrink-0"></i>
+                        <span class="leading-relaxed">${pt}</span>
+                    </div>
+                `).join('');
+            }
+
+            st.data.steps.forEach((_, i) => {
+                const pill = document.getElementById(`step-pill-${id}-${i}`);
+                if (!pill) return;
+                pill.className = i === idx
+                    ? 'px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition cursor-pointer bg-moe-gold text-moe-navy shadow-sm'
+                    : 'px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition cursor-pointer bg-white/10 text-slate-200 hover:bg-white/20';
+            });
+        }
+
+        // =========================================================================
+        // Optional Custom Video Replacement Handlers
+        // =========================================================================
+        function toggleReplaceBox(id) {
+            const box = document.getElementById(`replace-box-${id}`);
+            if (box) box.classList.toggle('hidden');
+        }
+
+        function applyCustomUrl(id) {
+            const inp = document.getElementById(`url-in-${id}`);
+            if (!inp || !inp.value.trim()) {
+                showToast('يرجى إدخال رابط YouTube أو MP4 صحيح', 'error');
+                return;
+            }
+            delete sessionBlobs[id];
+            customVideos[id] = { type: 'url', value: inp.value.trim() };
+            persistVideos();
+            renderPlatforms();
+            showToast('تم حفظ الفيديو المخصص بنجاح');
+        }
+
+        function applyLocalFile(event, id) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            sessionBlobs[id] = { type: 'blob', value: URL.createObjectURL(file) };
+            renderPlatforms();
+            showToast(`تم إدراج ملف الفيديو (${file.name})`);
+        }
+
+        function restoreDefaultVideo(id) {
+            delete customVideos[id];
+            delete sessionBlobs[id];
+            persistVideos();
+            renderPlatforms();
+            showToast('تمت استعادة الفيديو التوضيحي');
+        }
+
+        // =========================================================================
+        // Search & Scroll Utilities
+        // =========================================================================
+        function handleSearch() {
+            const val = document.getElementById('search-input').value.trim();
+            const clearBtn = document.getElementById('clear-search-btn');
+            if (val.length > 0) clearBtn.classList.remove('hidden');
+            else clearBtn.classList.add('hidden');
+            renderPlatforms();
+        }
+
+        function clearSearch() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            renderPlatforms();
+        }
+
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('back-to-top');
+            if (!btn) return;
+            if (window.scrollY > 400) btn.classList.remove('hidden');
+            else btn.classList.add('hidden');
+        }, { passive: true });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.getVoices();
+                window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+            }
+            loadSavedLogo();
+            loadSavedVideos();
+            renderQuickNav();
+            renderPlatforms();
+
+            // Probe for local adjacent <id>.wav files right next to index.html
+            platforms.forEach(p => probeLocalWavMetadata(p));
+
+            // Warm up first platform via TTS only if local WAV isn't already sitting next to index.html
+            if (platforms.length > 0) {
+                setTimeout(() => warmUpAudio(platforms[0].id), 700);
+            }
+        });
+    </script>
+</body>
+</html>
