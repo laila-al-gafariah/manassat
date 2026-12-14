@@ -2151,6 +2151,11 @@
                 setTimeout(() => warmUpAudio(platforms[0].id), 700);
             }
         });
-    </script>
+        </script>
+<script>
+document.querySelectorAll('button').forEach(b => {
+  if (b.textContent.includes('تنزيل الأصوات')) b.style.display = 'none';
+});
+</script>
 </body>
 </html>
